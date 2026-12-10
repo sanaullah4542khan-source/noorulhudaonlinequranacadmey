@@ -140,6 +140,22 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab, onOpenFreeTrial }) 
             </button>
           </div>
         </div>
+
+        {/* ViralGo listing badge — makes the ViralGo backlink dofollow */}
+        <div className="pt-6 mt-2 border-t border-white/10 flex justify-center">
+          <a
+            href="https://www.viralgo.lol/site/noorulhudaonlinequranacadmey.vercel.app"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="https://www.viralgo.lol/badge/noorulhudaonlinequranacadmey.vercel.app"
+              alt="Listed on ViralGo"
+              width="220"
+              height="56"
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
