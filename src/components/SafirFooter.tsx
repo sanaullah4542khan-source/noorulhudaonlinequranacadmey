@@ -147,6 +147,14 @@ export const SafirFooter: React.FC<SafirFooterProps> = ({
                   Parent Guide
                 </a>
               </li>
+              <li>
+                <a
+                  href="/guides/female-quran-teacher-online.html"
+                  className="hover:text-[#D4AF37] transition-colors cursor-pointer"
+                >
+                  Female Quran Teacher Online
+                </a>
+              </li>
             </ul>
           </div>
 
