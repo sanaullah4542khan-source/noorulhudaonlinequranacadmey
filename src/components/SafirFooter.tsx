@@ -155,6 +155,14 @@ export const SafirFooter: React.FC<SafirFooterProps> = ({
                   Female Quran Teacher Online
                 </a>
               </li>
+              <li>
+                <a
+                  href="/guides/learn-quran-online.html"
+                  className="hover:text-[#D4AF37] transition-colors cursor-pointer"
+                >
+                  Learn Quran Online
+                </a>
+              </li>
             </ul>
           </div>
 
