@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Trial Class Form — Noor Ul Huda Online Quran Academy</title>
+<meta name="description" content="Fill this short form to book a free trial Quran class with a female teacher. Then continue on WhatsApp.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f2f7f4; color: #123528; }
+  header { background: linear-gradient(135deg, #043d2a, #065f46); color: #fff; text-align: center; padding: 28px 16px 22px; border-bottom: 4px solid #c9a227; }
+  header h1 { font-size: 22px; margin-bottom: 6px; }
+  header p { font-size: 14px; opacity: .92; }
+  .gold { color: #e8c766; font-weight: 700; }
+  main { max-width: 520px; margin: 0 auto; padding: 18px 14px 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 20px 18px; box-shadow: 0 2px 10px rgba(4,61,42,.10); }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 16px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, select { width: 100%; padding: 12px; font-size: 16px; border: 1.5px solid #b9d2c6; border-radius: 10px; background: #fbfdfc; }
+  input:focus, select:focus { outline: none; border-color: #065f46; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .plan { border: 1.5px solid #b9d2c6; border-radius: 10px; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 13px; background: #fbfdfc; }
+  .plan b { display: block; font-size: 17px; color: #065f46; }
+  .plan.sel { border-color: #c9a227; background: #fdf6e0; }
+  button { width: 100%; margin-top: 22px; padding: 15px; font-size: 17px; font-weight: 700; color: #fff; background: #128c4b; border: none; border-radius: 12px; cursor: pointer; }
+  button:active { background: #0d7039; }
+  .note { font-size: 13px; color: #4e655c; text-align: center; margin-top: 12px; line-height: 1.5; }
+  .warn { display: none; background: #fdf0e0; border: 1px solid #e0a458; color: #7a4a12; border-radius: 10px; padding: 12px; font-size: 14px; margin-top: 16px; line-height: 1.5; }
+  footer { text-align: center; font-size: 12px; color: #6b857a; padding: 0 16px 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Noor Ul Huda Online Quran Academy</h1>
+  <p>Female Quran Teacher &middot; 1-on-1 Online Classes &middot; <span class="gold">First Trial Class FREE</span></p>
+</header>
+<main>
+  <div class="card">
+    <form id="f">
+      <label>Are you the mother / guardian of the student? *</label>
+      <select id="guardian" required>
+        <option value="">Please select</option>
+        <option value="Yes, I am the mother/guardian">Yes, I am the mother / guardian</option>
+        <option value="No">No</option>
+      </select>
+      <div class="warn" id="warn">Jazakumullah khairan. Our classes are taught by female teachers for children and sisters. Please ask the student's mother to fill this form so we can arrange the free trial.</div>
+
+      <label>Your name (mother / guardian) *</label>
+      <input id="parent" required placeholder="e.g. Fatima Ahmed">
+
+      <label>Student name *</label>
+      <input id="student" required placeholder="e.g. Ahmed">
+
+      <label>Student age *</label>
+      <input id="age" type="number" min="4" max="80" required placeholder="e.g. 8">
+
+      <label>Your country *</label>
+      <input id="country" required placeholder="e.g. United Kingdom">
+
+      <label>Course *</label>
+      <select id="course" required>
+        <option value="">Please select</option>
+        <option>Qaida (beginner)</option>
+        <option>Nazra Quran</option>
+        <option>Quran with Tajweed</option>
+        <option>Hifz (memorization)</option>
+        <option>Tafsir</option>
+        <option>Arabic language</option>
+        <option>Basic Islamic Studies</option>
+      </select>
+
+      <label>Monthly plan *</label>
+      <div class="plans" id="plans">
+        <div class="plan" data-v="2 days/week — $40/month"><b>$40</b>2 days/week</div>
+        <div class="plan" data-v="3 days/week — $59/month"><b>$59</b>3 days/week</div>
+        <div class="plan" data-v="5 days/week — $85/month"><b>$85</b>5 days/week</div>
+      </div>
+
+      <label>Preferred class days &amp; time *</label>
+      <input id="time" required placeholder="e.g. Mon–Thu, 6 PM UK time">
+
+      <button type="submit">Continue on WhatsApp</button>
+      <p class="note">After tapping, WhatsApp will open with your details ready. Just press send — we will confirm your free trial class.</p>
+    </form>
+  </div>
+</main>
+<footer>1-on-1 classes &middot; Male &amp; female teachers &middot; Weekly WhatsApp progress report for parents</footer>
+<script>
+  var plan = '';
+  var plans = document.querySelectorAll('.plan');
+  plans.forEach(function(p){
+    p.addEventListener('click', function(){
+      plans.forEach(function(x){ x.classList.remove('sel'); });
+      p.classList.add('sel'); plan = p.getAttribute('data-v');
+    });
+  });
+  document.getElementById('guardian').addEventListener('change', function(){
+    document.getElementById('warn').style.display = this.value === 'No' ? 'block' : 'none';
+  });
+  document.getElementById('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!plan) { alert('Please select a monthly plan.'); return; }
+    var g = document.getElementById('guardian').value;
+    var msg = 'Assalamu Alaikum, I want a FREE trial Quran class.\n'
+      + 'Guardian: ' + g + '\n'
+      + 'Parent name: ' + document.getElementById('parent').value + '\n'
+      + 'Student name: ' + document.getElementById('student').value + '\n'
+      + 'Student age: ' + document.getElementById('age').value + '\n'
+      + 'Country: ' + document.getElementById('country').value + '\n'
+      + 'Course: ' + document.getElementById('course').value + '\n'
+      + 'Plan: ' + plan + '\n'
+      + 'Preferred days/time: ' + document.getElementById('time').value;
+    window.location.href = 'https://wa.me/923130958451?text=' + encodeURIComponent(msg);
+  });
+</script>
+</body>
+</html>
