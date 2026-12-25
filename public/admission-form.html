@@ -37,16 +37,18 @@
 <main>
   <div class="card">
     <form id="f">
-      <label>Are you the mother / guardian of the student? *</label>
+      <label>Are you the mother, father or guardian of the student? *</label>
       <select id="guardian" required>
         <option value="">Please select</option>
-        <option value="Yes, I am the mother/guardian">Yes, I am the mother / guardian</option>
+        <option value="Mother">I am the mother</option>
+        <option value="Father">I am the father</option>
+        <option value="Guardian">I am the guardian</option>
         <option value="No">No</option>
       </select>
-      <div class="warn" id="warn">Jazakumullah khairan. Our classes are taught by female teachers for children and sisters. Please ask the student's mother to fill this form so we can arrange the free trial.</div>
+      <div class="warn" id="warn">Jazakumullah khairan. Please ask the student's mother, father or guardian to fill this form so we can arrange the free trial.</div>
 
-      <label>Your name (mother / guardian) *</label>
-      <input id="parent" required placeholder="e.g. Fatima Ahmed">
+      <label>Your name (parent / guardian) *</label>
+      <input id="parent" required placeholder="e.g. Fatima Ahmed / Muhammad Ahmed">
 
       <label>Student name *</label>
       <input id="student" required placeholder="e.g. Ahmed">
