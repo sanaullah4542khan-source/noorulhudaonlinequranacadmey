@@ -108,6 +108,50 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
 .mini{font-size:13px;color:var(--muted)}
 .att-present{color:#0a7a42;font-weight:800}.att-late{color:#b89728;font-weight:800}.att-absent{color:var(--red);font-weight:800}
 .arabic-heading{font-family:'Aref Ruqaa','Amiri Quran',serif;font-weight:700}.urdu{font-family:'Noto Nastaliq Urdu','Amiri Quran',serif;line-height:2.1}
+
+/* ADMISSION-FORM STYLE UNIFICATION (2027-01-01, owner "Ha") — same premium
+   emerald/gold language as the admission form. Fonts/features unchanged. */
+:root{--deep:#021f15;--emerald:#065f46;--green:#0a7a57;--gold:#c9a227;--gold2:#e8c766;--gold3:#f6e3a1;--ivory:#f7faf7;--ink:#0d2018;--muted:#52665b;--border:#d9e7de;--shadow-card:0 32px 72px -24px rgba(2,31,21,.32),0 6px 20px rgba(2,31,21,.09),0 0 0 1px rgba(6,95,70,.06)}
+::selection{background:var(--gold2);color:var(--deep)}
+body{background:radial-gradient(900px 480px at 85% -120px,rgba(201,162,39,.14),transparent 60%),radial-gradient(800px 520px at -10% 240px,rgba(10,122,87,.12),transparent 60%),linear-gradient(180deg,#e4f0e9 0%,#f4f9f5 380px,#f7faf7 100%);background-attachment:fixed;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{overflow:hidden;padding:40px 16px 34px;border-bottom:0;background:radial-gradient(130% 170% at 50% -30%,#0e9468 0%,#0a7a57 34%,#065f46 58%,#021f15 100%)}
+header::before{content:"";position:absolute;inset:-72px;opacity:.13;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c766' stroke-width='1'%3E%3Cpath d='M36 6l7.5 16.5L61 15l-7.5 17.5L70 36l-16.5 3.5L61 57l-17.5-7.5L36 66l-7.5-16.5L11 57l7.5-17.5L2 36l16.5-3.5L11 15l17.5 7.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px;-webkit-mask-image:radial-gradient(75% 90% at 50% 30%,#000 30%,transparent 100%);mask-image:radial-gradient(75% 90% at 50% 30%,#000 30%,transparent 100%)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold2) 30%,var(--gold3) 50%,var(--gold2) 70%,transparent);box-shadow:0 0 18px rgba(232,199,102,.8)}
+header>*{position:relative;z-index:1}
+header .back,#syncPill{z-index:2;backdrop-filter:blur(8px);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.18)}
+#syncPill.live{background:#0a7a42;border-color:#0a7a42}
+header .crest{width:72px;height:72px;font-size:32px;border:1px solid rgba(232,199,102,.85);background:radial-gradient(circle at 32% 28%,rgba(246,227,161,.45),rgba(232,199,102,.10) 62%);box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 7px rgba(232,199,102,.08)}
+header .eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;letter-spacing:.3em;color:var(--gold2)}
+header .eyebrow::before,header .eyebrow::after{content:"";height:1px;width:38px;background:linear-gradient(90deg,transparent,rgba(232,199,102,.75))}
+header .eyebrow::after{background:linear-gradient(90deg,rgba(232,199,102,.75),transparent)}
+header h1{font-size:clamp(28px,6vw,42px);font-weight:600;letter-spacing:-.015em;line-height:1.1;text-shadow:0 3px 26px rgba(0,0,0,.3)}
+header h1 em{font-style:italic;background:linear-gradient(100deg,var(--gold3) 10%,var(--gold2) 45%,#fff3cf 60%,var(--gold) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{padding:22px 14px 48px}
+.card{position:relative;background:linear-gradient(180deg,#ffffff,#fdfefc);border:1px solid rgba(201,162,39,.20);border-radius:26px;padding:26px 22px;box-shadow:var(--shadow-card)}
+.card::before{content:"";position:absolute;inset:7px;border-radius:20px;pointer-events:none;border:1px solid rgba(201,162,39,.24)}
+.card h2{font-size:25px;font-weight:700;color:#03291c;letter-spacing:-.01em}
+.badge{background:linear-gradient(180deg,#fdf6e0,#f6e3a1);color:#7a5f10;border:1px solid rgba(201,162,39,.4);letter-spacing:.22em}
+label{letter-spacing:.02em;color:#065f46}
+input,select,textarea{border:1.5px solid var(--border);border-radius:14px;padding:14px 15px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,199,102,.22)}
+.btn{border-radius:14px;padding:15px 18px;letter-spacing:.01em;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold3),var(--gold2) 45%,var(--gold));color:#021f15;box-shadow:0 14px 30px -12px rgba(201,162,39,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-green{background:linear-gradient(160deg,#0e9468,#065f46 60%,#03291c);box-shadow:0 14px 30px -12px rgba(6,95,70,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-ghost{border:1.5px solid rgba(6,95,70,.35);color:#065f46}
+.btn-ghost:hover{border-color:var(--gold);box-shadow:0 10px 24px -14px rgba(2,31,21,.35)}
+.rolecard{border:1.5px solid var(--border);border-radius:22px;padding:26px 14px;background:linear-gradient(180deg,#fff,#fdfefc);box-shadow:0 16px 36px -20px rgba(2,31,21,.25);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,border-color .25s}
+.rolecard:hover{border-color:rgba(201,162,39,.65);transform:translateY(-4px);box-shadow:0 28px 55px -24px rgba(2,31,21,.38),0 0 0 1px rgba(201,162,39,.35)}
+.menu button,.chip{border:1.5px solid var(--border);box-shadow:0 6px 16px -10px rgba(2,31,21,.25)}
+.menu button.active,.tab.active{background:linear-gradient(160deg,#0e9468,#065f46 60%,#03291c);border-color:rgba(232,199,102,.45);box-shadow:0 12px 26px -12px rgba(6,95,70,.6)}
+.chip.active{background:linear-gradient(135deg,var(--gold3),var(--gold2) 50%,var(--gold));border-color:rgba(201,162,39,.6);color:#021f15}
+.tab{border-radius:14px}
+.stat,.item{background:linear-gradient(180deg,#fff,#fdfefc);border:1px solid rgba(201,162,39,.20);border-radius:18px;box-shadow:0 14px 32px -22px rgba(2,31,21,.30)}
+.stat b{color:#065f46}
+.linkbox{background:#fdf6e0;border:1.5px dashed rgba(201,162,39,.65);border-radius:18px}
+.iconbtn{border-radius:12px;border-color:var(--border)}
+.iconbtn:hover{border-color:var(--gold)}
+
 </style>
 </head>
 <body>

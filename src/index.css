@@ -572,3 +572,116 @@ p { text-wrap: pretty; }
 
 .font-arabic-heading { font-family: 'Aref Ruqaa', 'Amiri', serif; font-weight: 700; }
 [lang="ur"] { font-family: 'Noto Nastaliq Urdu', 'Amiri Quran', serif; }
+
+/* ========================================================
+   ADMISSION-FORM STYLE UNIFICATION (2027-01-01, owner "Ha")
+   Same delightful premium language as public/admission-form.html:
+   deep emerald radial heroes, gold geometric star pattern,
+   gold-gradient italic accents, 26px cards with inner gold
+   hairline + layered soft shadow, refined spacing/typography.
+   Fonts unchanged: Playfair Display / Inter / Amiri Quran.
+   Content, prices, images, logo untouched.
+   ======================================================== */
+:root{
+  --form-e950:#021f15; --form-e900:#03291c; --form-e800:#065f46;
+  --form-e700:#0a7a57; --form-e600:#0e9468;
+  --form-gold:#c9a227; --form-gold-2:#e8c766; --form-gold-3:#f6e3a1;
+  --form-ink:#0d2018; --form-muted:#52665b; --form-line:#d9e7de;
+  --form-shadow-card:0 32px 72px -24px rgba(2,31,21,.28),0 6px 20px rgba(2,31,21,.08),0 0 0 1px rgba(6,95,70,.06);
+}
+::selection{background:var(--form-gold-2);color:var(--form-e950)}
+
+/* Page canvas: the form's soft emerald-tinted gradient */
+html:not(.dark) body{
+  color:var(--form-ink);
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(201,162,39,.13),transparent 60%),
+    radial-gradient(800px 520px at -10% 240px,rgba(10,122,87,.10),transparent 60%),
+    linear-gradient(180deg,#e9f3ec 0%,#f4f9f5 380px,#f7faf7 100%);
+  background-attachment:fixed;
+}
+
+/* Headings: form hero feel — Playfair, tight, gold italic accents */
+h1,h2,h3{color:inherit}
+html:not(.dark) section h1,html:not(.dark) section h2{color:var(--form-e900)}
+h1 em,h2 em,h1 .text-gold-gradient,h2 .text-gold-gradient{
+  font-style:italic;
+  background:linear-gradient(100deg,var(--form-gold-3) 10%,var(--form-gold-2) 45%,#fff3cf 60%,var(--form-gold) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+section p{line-height:1.65}
+
+/* Eyebrows/kickers like the form */
+.premium-eyebrow{color:var(--form-gold);letter-spacing:.3em;font-weight:800}
+
+/* Geometric star pattern (exact form motif) on pattern utilities,
+   footer and premium sections */
+.bg-islamic-pattern,.premium-pattern,.bg-islamic-forest,.bg-islamic-emerald{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e8c766' stroke-width='1'%3E%3Cpath d='M36 6l7.5 16.5L61 15l-7.5 17.5L70 36l-16.5 3.5L61 57l-17.5-7.5L36 66l-7.5-16.5L11 57l7.5-17.5L2 36l16.5-3.5L11 15l17.5 7.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:72px 72px;
+}
+.bg-islamic-forest,.premium-emerald{
+  background:
+    radial-gradient(130% 170% at 50% -30%,#0e9468 0%,var(--form-e700) 34%,var(--form-e800) 58%,var(--form-e950) 100%);
+}
+footer{
+  background:
+    radial-gradient(900px 420px at 50% -140px,rgba(201,162,39,.16),transparent 60%),
+    linear-gradient(180deg,var(--form-e900),var(--form-e950)) !important;
+  border-top:1px solid rgba(232,199,102,.45);
+  box-shadow:0 -18px 50px -30px rgba(2,31,21,.55);
+}
+
+/* Premium cards: form radius, inner gold hairline, layered shadow */
+html:not(.dark) section .rounded-3xl.bg-white,
+html:not(.dark) section .rounded-2xl.bg-white,
+html:not(.dark) .glass-card{
+  background:linear-gradient(180deg,#ffffff,#fdfefc);
+  border:1px solid rgba(201,162,39,.22);
+  border-radius:26px;
+  box-shadow:var(--form-shadow-card);
+}
+@media (hover:hover){
+  html:not(.dark) section a.rounded-3xl:hover,
+  html:not(.dark) section .group.rounded-3xl:hover,
+  html:not(.dark) section .group.rounded-2xl:hover{
+    transform:translateY(-5px);
+    box-shadow:0 40px 80px -28px rgba(2,31,21,.40),0 0 0 1px rgba(201,162,39,.38);
+  }
+}
+
+/* Buttons: gold + emerald gradients with form sheen/shadow */
+.btn-gold-cta{
+  background:linear-gradient(135deg,var(--form-gold-3),var(--form-gold-2) 45%,var(--form-gold));
+  color:var(--form-e950);border:1px solid rgba(201,162,39,.65);border-radius:14px;
+  box-shadow:0 14px 30px -12px rgba(201,162,39,.65),inset 0 1px 0 rgba(255,255,255,.6);
+  font-weight:800;letter-spacing:.01em;
+}
+.btn-primary-emerald{
+  background:linear-gradient(160deg,var(--form-e600),var(--form-e800) 60%,var(--form-e900));
+  border:1px solid rgba(232,199,102,.35);border-radius:14px;
+  box-shadow:0 14px 30px -12px rgba(6,95,70,.60),inset 0 1px 0 rgba(255,255,255,.22);
+  font-weight:800;
+}
+.btn-secondary-emerald{border-radius:14px;border-color:rgba(6,95,70,.45);color:var(--form-e800)}
+.btn-secondary-emerald:hover{background:linear-gradient(160deg,var(--form-e700),var(--form-e900));border-color:rgba(232,199,102,.5)}
+
+/* Inputs: form fields */
+html:not(.dark) input,html:not(.dark) select,html:not(.dark) textarea{
+  border-radius:14px;border-color:var(--form-line);
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+html:not(.dark) input:focus,html:not(.dark) select:focus,html:not(.dark) textarea:focus{
+  border-color:var(--form-gold);
+  box-shadow:0 0 0 4px rgba(232,199,102,.22);
+  outline:none;
+}
+
+/* Gold hairlines + image frames */
+.gold-hairline{background:linear-gradient(90deg,transparent,var(--form-gold-2) 30%,var(--form-gold-3) 50%,var(--form-gold-2) 70%,transparent);box-shadow:0 0 14px rgba(232,199,102,.55)}
+section img{border-radius:18px}
+.islamic-arch-frame{border:1px solid rgba(201,162,39,.35);box-shadow:var(--form-shadow-card)}
+
+/* Nav: frosted emerald glass with gold edge */
+header{border-bottom:1px solid rgba(232,199,102,.35)}
+
