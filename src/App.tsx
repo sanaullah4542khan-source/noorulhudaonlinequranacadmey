@@ -15,6 +15,7 @@ const SafirAboutSection = lazy(() => import('./components/SafirAboutSection').th
 const SafirPricingSection = lazy(() => import('./components/SafirPricingSection').then(m => ({ default: m.SafirPricingSection })));
 const PaymentMethodsSection = lazy(() => import('./components/PaymentMethodsSection').then(m => ({ default: m.PaymentMethodsSection })));
 const SafirContactSection = lazy(() => import('./components/SafirContactSection').then(m => ({ default: m.SafirContactSection })));
+const TrialFormSection = lazy(() => import('./components/TrialFormSection').then(m => ({ default: m.TrialFormSection })));
 const SafirFooter = lazy(() => import('./components/SafirFooter').then(m => ({ default: m.SafirFooter })));
 const AdminLoginModal = lazy(() => import('./components/AdminLoginModal').then(m => ({ default: m.AdminLoginModal })));
 const FreeTrialModal = lazy(() => import('./components/FreeTrialModal').then(m => ({ default: m.FreeTrialModal })));
@@ -101,6 +102,13 @@ export default function App() {
           </Suspense>
         </RevealOnScroll>
 
+
+        {/* Free-trial admission form (owner-ordered 2027-01-01) */}
+        <RevealOnScroll direction="up" delay={40}>
+          <Suspense fallback={null}>
+            <TrialFormSection />
+          </Suspense>
+        </RevealOnScroll>
 
         {/* 9. Contact & Admissions Section */}
         <div id="contact">

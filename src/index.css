@@ -15,12 +15,12 @@
   --color-muted-text: #53655D;
   --color-subtle-border: #DDE5DF;
 
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-nav: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-button: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-poppins: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-inter: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-arabic: 'Cairo', 'Amiri', 'Traditional Arabic', serif;
@@ -43,12 +43,12 @@
     --color-border-subtle: #DDE5DF;
     
     /* Typography Tokens */
-    --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-nav: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-button: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-poppins: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-inter: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-arabic: 'Amiri', 'Traditional Arabic', serif;
@@ -427,4 +427,85 @@ body[lang="ur"],
 html[lang="ur"] .font-heading {
   font-family: 'Noto Nastaliq Urdu', 'Amiri', serif;
   line-height: 2.1;
+}
+
+/* ========================================================
+   PREMIUM DESIGN LAYER (2027-01-01) — same language as the
+   admission form: Fraunces display + Manrope, emerald/gold,
+   strong contrast, attention-grabbing polish. Images untouched.
+   ======================================================== */
+html { scroll-behavior: smooth; }
+::selection { background: #D4AF37; color: #022C22; }
+:focus-visible { outline: 2px solid #D4AF37; outline-offset: 2px; border-radius: 4px; }
+
+html:not([lang="ar"]):not([lang="ur"]) h1,
+html:not([lang="ar"]):not([lang="ur"]) h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+html:not([lang="ar"]):not([lang="ur"]) h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+
+.text-gold-gradient {
+  background: linear-gradient(100deg, #b89728 0%, #e9cf7a 45%, #D4AF37 70%, #f3e2a0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gold-hairline {
+  height: 1px; border: 0;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.85), transparent);
+}
+/* Text over imagery: deep emerald scrim + shadow so words pop */
+.img-scrim { position: relative; }
+.img-scrim::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(2,44,34,.12) 0%, rgba(2,44,34,.55) 72%, rgba(2,44,34,.88) 100%);
+}
+.text-over-image { text-shadow: 0 2px 18px rgba(2,44,34,.75), 0 1px 3px rgba(2,44,34,.9); }
+
+/* Buttons & cards: lift, sheen, layered shadow */
+button, a[role="button"], .btn-gold-cta, .btn-primary-emerald {
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, background-color .25s ease, border-color .25s ease;
+}
+.btn-gold-cta {
+  background: linear-gradient(135deg, #e9cf7a, #D4AF37 55%, #b89728);
+  box-shadow: 0 10px 28px -10px rgba(212,175,55,.65), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-gold-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px rgba(212,175,55,.7), inset 0 1px 0 rgba(255,255,255,.55); }
+.btn-primary-emerald { box-shadow: 0 10px 26px -12px rgba(6,78,59,.55); }
+.btn-primary-emerald:hover { transform: translateY(-2px); }
+
+/* Premium emerald section (trial form) */
+.premium-emerald {
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(212,175,55,.20), transparent 60%),
+    radial-gradient(800px 520px at 8% 110%, rgba(16,185,129,.16), transparent 60%),
+    linear-gradient(160deg, #04392b 0%, #022C22 55%, #011f17 100%);
+}
+.premium-pattern {
+  background-image: radial-gradient(circle at 50% 50%, rgba(212,175,55,.14) 1.2px, transparent 1.2px);
+  background-size: 30px 30px;
+  -webkit-mask-image: linear-gradient(180deg, black, transparent 92%);
+          mask-image: linear-gradient(180deg, black, transparent 92%);
+}
+.premium-frame {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(212,175,55,.45);
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), 0 0 0 6px rgba(212,175,55,.07), inset 0 1px 0 rgba(255,255,255,.25);
+  overflow: hidden; background: #fff;
+}
+.glass-chip {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(212,175,55,.35);
+  backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+@keyframes premiumRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.premium-rise { animation: premiumRise .9s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .premium-rise { animation: none; }
+  html { scroll-behavior: auto; }
 }
