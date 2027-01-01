@@ -101,6 +101,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
 .pickitem.sel{border-color:var(--gold);background:rgba(212,175,55,.1);box-shadow:0 6px 18px rgba(212,175,55,.25)}
 .big-arabic{font-family:'Amiri Quran','Scheherazade New',serif;font-size:clamp(30px,7vw,44px);line-height:2.1;text-align:center;direction:rtl;color:var(--ink);padding:10px 4px}
 .ref{text-align:center;color:var(--gold2);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.stars{font-size:30px;letter-spacing:4px;text-align:center;color:var(--gold);min-height:44px}
+.star-pop{animation:starpop .6s ease}
+@keyframes starpop{0%{transform:scale(1)}40%{transform:scale(1.25) rotate(-3deg)}100%{transform:scale(1)}}
+.searchbox{margin-top:12px}
+.mini{font-size:13px;color:var(--muted)}
+.att-present{color:#0a7a42;font-weight:800}.att-late{color:#b89728;font-weight:800}.att-absent{color:var(--red);font-weight:800}
 .arabic-heading{font-family:'Aref Ruqaa','Amiri Quran',serif;font-weight:700}.urdu{font-family:'Noto Nastaliq Urdu','Amiri Quran',serif;line-height:2.1}
 </style>
 </head>
@@ -146,6 +152,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
       <span class="badge" id="classBadge">Classroom</span>
       <h2 id="classTitle" style="margin-top:8px">Class</h2>
       <div class="joinbtns" id="joinBtns"></div>
+      <div class="stars" id="starsBar" aria-label="Stars"></div>
+      <div class="timer hidden" id="studentTimer">00:00</div>
+      <div class="linkbox hidden" id="homeworkBox"><b style="color:var(--emerald)">📚 Homework</b><div id="homeworkText" style="margin-top:6px"></div></div>
       <div id="teacherClassTools" class="hidden">
         <div class="linkbox">
           <b style="color:var(--emerald)">Student link</b>
@@ -179,6 +188,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
           <button class="chip" id="fontDown">A−</button>
           <button class="chip" id="fontUp">A+</button>
         </div>
+        <div class="qtools" id="qExtraTools" style="margin-top:10px">
+          <input id="verseJump" type="number" min="1" placeholder="Verse no." style="width:120px;flex:0 0 120px">
+          <button class="chip" id="verseGo">Go</button>
+          <button class="chip" id="bookmarkSave">🔖 Save place</button>
+          <button class="chip" id="bookmarkGo">🔖 My place</button>
+          <button class="chip" id="repeatVerse">🔁 Repeat verse</button>
+        </div>
+        <p class="sub" id="bookmarkInfo"></p>
         <div class="bismillah" id="bismillahLine">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
         <div class="bismillah-en" id="bismillahEn">In the name of Allah, the Most Gracious, the Most Merciful</div>
         <div class="surah-name" id="surahName"></div>
@@ -253,6 +270,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
         <button class="chip" data-att="Present">Present</button>
         <button class="chip" data-att="Late">Late</button>
         <button class="chip" data-att="Absent">Absent</button>
+      </div>
+      <label>Stars</label>
+      <div class="row"><button class="btn btn-gold" id="giveStar">⭐ Give star</button>
+      <button class="btn btn-ghost" id="takeStar">Remove star</button></div>
+      <label>Quick notes</label>
+      <div class="qtools" id="noteTemplates">
+        <button class="chip" data-note="Excellent recitation today, MashaAllah.">Excellent ⭐</button>
+        <button class="chip" data-note="Good progress. Keep practising daily.">Good progress</button>
+        <button class="chip" data-note="Needs more practice on pronunciation.">Pronunciation</button>
+        <button class="chip" data-note="Memorisation improving, Alhamdulillah.">Memorisation</button>
+        <button class="chip" data-note="Please revise the previous lesson at home.">Revise at home</button>
       </div>
       <label>Progress note</label>
       <textarea id="progressNote" rows="2"></textarea>
@@ -360,7 +388,7 @@ $('entryBtn').onclick=()=>{
 if(params.get('invite')){
   try{
     const inv=JSON.parse(decodeURIComponent(escape(atob(params.get('invite')))));
-    TDEV={name:inv.t,pin:TDEV.pin||'',students:inv.s.map(s=>({name:s.n,code:s.c})),history:TDEV.history||[]};
+    TDEV={name:inv.t,pin:TDEV.pin||'',students:inv.s.map(s=>({name:s.n,code:s.c,stars:s.st||0,bookmark:s.bm||null,lastLesson:s.ll||'',homework:s.hw||''})),history:TDEV.history||[]};
     if(inv.l){LINKS=Object.assign(LINKS,inv.l);saveLinks();}
     saveT();ME={role:'teacher',name:inv.t};
     history.replaceState(null,'',location.pathname);
@@ -396,13 +424,36 @@ const teacherName=id=>(SYS.teachers.find(t=>t.id===id)||{}).name||'—';
 const studentsOf=tid=>SYS.students.filter(s=>s.teacherId===tid);
 
 function renderDashboard(){
+  const todayStr=new Date().toDateString();
+  const today=SYS.history.filter(h=>(h.iso?new Date(h.iso).toDateString():new Date(h.date).toDateString())===todayStr);
+  const att=a=>SYS.history.filter(h=>h.attendance===a).length;
+  const totalStars=SYS.students.reduce((n,s)=>n+(s.stars||0),0);
   $('panels').innerHTML=`
   <section class="card"><span class="badge">Owner</span><h2 style="margin-top:8px">Assalamu alaikum, ${esc(ME.name)}</h2>
     <div class="stats">
       <div class="stat"><b>${SYS.teachers.length}</b><span>Teachers</span></div>
       <div class="stat"><b>${SYS.students.length}</b><span>Students</span></div>
       <div class="stat"><b>${SYS.history.length}</b><span>Classes done</span></div>
-    </div></section>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${today.length}</b><span>Classes today</span></div>
+      <div class="stat"><b>⭐ ${totalStars}</b><span>Total stars</span></div>
+      <div class="stat"><b>${att('Present')}</b><span>Present</span></div>
+    </div>
+    <p class="sub" style="text-align:center">Late: ${att('Late')} · Absent: ${att('Absent')}</p>
+    <input id="dashSearch" class="searchbox" placeholder="🔍 Search student or teacher">
+    <div id="dashResults"></div></section>
+  <section class="card"><span class="badge">Today's classes</span>
+    ${today.length?[...today].reverse().map(h=>`<div class="item"><div class="grow"><b>🎒 ${esc(h.student)}</b>
+      <small>${esc(h.date)} · Teacher: ${esc(h.teacher||'—')} · <span class="att-${(h.attendance||'').toLowerCase()}">${esc(h.attendance||'')}</span>${h.lesson?' · '+esc(h.lesson):''}</small></div>
+      ${h.stars?`<span class="badge">⭐ ${h.stars}</span>`:''}</div>`).join('')
+      :'<div class="empty">No classes recorded today yet</div>'}
+  </section>
+  <section class="card"><span class="badge">Recent classes</span>
+    ${SYS.history.length?[...SYS.history].slice(-5).reverse().map(h=>`<div class="item"><div class="grow"><b>🎒 ${esc(h.student)}</b>
+      <small>${esc(h.date)} · ${esc(h.teacher||'—')} · ${esc(h.attendance||'')}${h.note?' · '+esc(h.note):''}</small></div></div>`).join('')
+      :'<div class="empty">No classes recorded yet</div>'}
+  </section>
   <section class="card"><span class="badge">Who teaches whom</span>
     ${SYS.teachers.length?SYS.teachers.map(t=>`
       <div class="item"><div class="grow"><b>🧑‍🏫 ${esc(t.name)}</b>
@@ -418,6 +469,15 @@ function renderDashboard(){
       <button class="btn btn-ghost" id="importBtn">Import data</button></div>
     <textarea id="backupBox" rows="3" placeholder="Backup code" style="margin-top:10px"></textarea>
   </section>`;
+  $('dashSearch').addEventListener('input',e=>{
+    const q=e.target.value.trim().toLowerCase();const box=$('dashResults');
+    if(!q){box.innerHTML='';return;}
+    const st=SYS.students.filter(s=>s.name.toLowerCase().includes(q));
+    const te=SYS.teachers.filter(t=>t.name.toLowerCase().includes(q));
+    box.innerHTML=(te.map(t=>`<div class="item"><div class="grow"><b>🧑‍🏫 ${esc(t.name)}</b><small>${studentsOf(t.id).length} student(s)</small></div></div>`).join('')
+      +st.map(s=>`<div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b><small>Teacher: ${esc(teacherName(s.teacherId))} · ⭐ ${s.stars||0}${s.lastLesson?' · Last: '+esc(s.lastLesson):''}</small></div></div>`).join('')
+      )||'<div class="empty">No match</div>';
+  });
   $('exportBtn').onclick=()=>{$('backupBox').value=btoa(unescape(encodeURIComponent(JSON.stringify(SYS))));$('backupBox').select();};
   $('importBtn').onclick=()=>{try{SYS=JSON.parse(decodeURIComponent(escape(atob($('backupBox').value.trim()))));saveSys();showPanel('dashboard');}catch(e){alert('Wrong backup code');}};
 }
@@ -444,7 +504,7 @@ function renderTeachers(){
     SYS.teachers=SYS.teachers.filter(t=>t.id!==b.dataset.delTeacher);saveSys();renderTeachers();});
   document.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>{
     const t=SYS.teachers.find(x=>x.id===b.dataset.invite);
-    const inv={t:t.name,s:studentsOf(t.id).map(s=>({n:s.name,c:s.code})),l:LINKS};
+    const inv={t:t.name,s:studentsOf(t.id).map(s=>({n:s.name,c:s.code,st:s.stars||0,bm:s.bookmark||null,ll:s.lastLesson||'',hw:s.homework||''})),l:LINKS};
     const url=location.origin+location.pathname+'?invite='+btoa(unescape(encodeURIComponent(JSON.stringify(inv))));
     $('inviteBox').innerHTML=`<div class="linkbox"><b style="color:var(--emerald)">${esc(t.name)} — teacher link</b>
       <div class="url">${esc(url)}</div>
@@ -464,7 +524,7 @@ function renderStudents(){
     <button class="btn btn-green" id="addStudentBtn" style="margin-top:14px">Add student</button>
     <div>${SYS.students.length?SYS.students.map(s=>`
       <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b>
-      <small>Teacher: ${esc(teacherName(s.teacherId))}</small></div>
+      <small>Teacher: ${esc(teacherName(s.teacherId))} · ⭐ ${s.stars||0}${s.lastLesson?' · Last: '+esc(s.lastLesson):''}${s.homework?' · Homework: '+esc(s.homework):''}</small></div>
       <select data-assign="${s.id}" style="width:auto;padding:9px">
         <option value="">— No teacher —</option>
         ${SYS.teachers.map(t=>`<option value="${t.id}" ${t.id===s.teacherId?'selected':''}>${esc(t.name)}</option>`).join('')}
@@ -481,7 +541,7 @@ function renderStudents(){
     if(!confirm('Remove this student?'))return;
     SYS.students=SYS.students.filter(s=>s.id!==b.dataset.delStudent);saveSys();renderStudents();});
   document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
-    const s=SYS.students.find(x=>x.id===b.dataset.start);startClass({name:s.name,code:s.code},'teacher');});
+    const s=SYS.students.find(x=>x.id===b.dataset.start);startClass({name:s.name,code:s.code,id:s.id},'teacher');});
 }
 
 function renderMyStudents(){
@@ -489,17 +549,18 @@ function renderMyStudents(){
   <section class="card"><span class="badge">Teacher</span>
     <h2 style="margin-top:8px">${esc(ME.name)}</h2>
     ${TDEV.students.length?TDEV.students.map((s,i)=>`
-      <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b></div>
+      <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b>
+      <small>⭐ ${s.stars||0}${s.lastLesson?' · Last: '+esc(s.lastLesson):''}${s.homework?' · Homework: '+esc(s.homework):''}</small></div>
       <button class="btn btn-gold btn-sm" data-tstart="${i}">Start class</button></div>`).join('')
       :'<div class="empty">No students assigned yet</div>'}
   </section>`;
   document.querySelectorAll('[data-tstart]').forEach(b=>b.onclick=()=>{
-    const s=TDEV.students[+b.dataset.tstart];startClass({name:s.name,code:s.code},'teacher');});
+    const s=TDEV.students[+b.dataset.tstart];startClass({name:s.name,code:s.code,tindex:+b.dataset.tstart},'teacher');});
 }
 
 function renderClassroomMenu(){
-  const list=ME.role==='owner'?SYS.students.map(s=>({name:s.name,code:s.code,sub:teacherName(s.teacherId)}))
-                             :TDEV.students.map(s=>({name:s.name,code:s.code,sub:''}));
+  const list=ME.role==='owner'?SYS.students.map(s=>({name:s.name,code:s.code,id:s.id,sub:teacherName(s.teacherId)}))
+                             :TDEV.students.map((s,i)=>({name:s.name,code:s.code,tindex:i,sub:''}));
   $('panels').innerHTML=`
   <section class="card"><span class="badge">Classroom</span>
     ${list.length?list.map((s,i)=>`
@@ -508,7 +569,7 @@ function renderClassroomMenu(){
       :'<div class="empty">No students yet</div>'}
   </section>`;
   document.querySelectorAll('[data-cstart]').forEach(b=>b.onclick=()=>{
-    const s=list[+b.dataset.cstart];startClass({name:s.name,code:s.code},'teacher');});
+    const s=list[+b.dataset.cstart];startClass({name:s.name,code:s.code,id:s.id,tindex:s.tindex},'teacher');});
 }
 
 function renderPast(){
@@ -518,14 +579,14 @@ function renderPast(){
     ${hist.length?[...hist].reverse().map(h=>`
       <div class="item"><div class="grow"><b>🎒 ${esc(h.student)}</b>
       <small>${esc(h.date)} · Teacher: ${esc(h.teacher||'—')} · ${esc(h.attendance||'')}</small>
-      ${h.note?`<small>${esc(h.note)}</small>`:''}</div></div>`).join('')
+      ${h.lesson?`<small>📖 ${esc(h.lesson)}${h.duration?' · '+esc(h.duration):''}</small>`:''}${h.note?`<small>${esc(h.note)}</small>`:''}${h.homework?`<small>📚 Homework: ${esc(h.homework)}</small>`:''}</div>${h.stars?`<span class="badge">⭐ ${h.stars}</span>`:''}</div>`).join('')
       :'<div class="empty">No classes recorded yet</div>'}
   </section>`;
 }
 
 /* ---------- classroom + live sync ---------- */
 let MODE='teacher';                 // teacher | student
-let state={tab:'quran',surah:1,verse:0,word:-1,view:'word',trans:true,font:40,qaida:-1,dua:0,hadith:0};
+let state={tab:'quran',surah:1,verse:0,word:-1,view:'word',trans:true,font:40,qaida:-1,dua:0,hadith:0,stars:0,homework:'',timerBase:0,timerRunning:false,timerTs:0,repeat:false};
 let CUR=null;                       // {name,arabic,verses:[[ar,tr,en]],first}
 const BUILTIN={1:0,108:1,103:2,112:3,113:4,114:5};
 const FIRST_AYAH={1:1,108:6205,103:6177,112:6222,113:6226,114:6231};
@@ -573,7 +634,7 @@ async function applyRemoteState(d){
   state=Object.assign(state,d);
   switchTab(state.tab||'quran',true);
   if(surahChanged||!CUR)await loadSurah(state.surah,true);
-  renderVerse();renderQaidaHighlight();renderDua();renderHadith();
+  renderVerse();renderQaidaHighlight();renderDua();renderHadith();renderStars(true);renderHomeworkBox();renderTimer();
 }
 function applyRemoteBoard(d){
   if(d.type==='clear'){bctx.clearRect(0,0,board.width,board.height);strokes=[];}
@@ -581,6 +642,33 @@ function applyRemoteBoard(d){
   if(d.type==='full'){bctx.clearRect(0,0,board.width,board.height);(d.strokes||[]).forEach(s=>drawStroke(s.pts,s.color,s.erase));}
 }
 
+function studentRecord(){
+  if(!CUR_STUDENT)return null;
+  if(CUR_STUDENT.id)return SYS.students.find(s=>s.id===CUR_STUDENT.id)||null;
+  if(CUR_STUDENT.tindex!==undefined&&CUR_STUDENT.tindex!==null)return TDEV.students[CUR_STUDENT.tindex]||null;
+  return null;
+}
+function saveStudentRecord(){if(CUR_STUDENT&&CUR_STUDENT.id)saveSys();else saveT();}
+function renderStars(pop){
+  const n=state.stars||0;
+  $('starsBar').textContent=n?('⭐'.repeat(Math.min(n,10))+(n>10?' ×'+n:'')):'';
+  if(pop&&n){$('starsBar').classList.remove('star-pop');void $('starsBar').offsetWidth;$('starsBar').classList.add('star-pop');}
+}
+function renderHomeworkBox(){
+  const hw=(state.homework||'').trim();
+  $('homeworkBox').classList.toggle('hidden',!hw);
+  $('homeworkText').textContent=hw;
+}
+function fmtTime(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function currentTimerSec(){
+  return (state.timerBase||0)+(state.timerRunning&&state.timerTs?Math.floor((Date.now()-state.timerTs)/1000):0);
+}
+function renderTimer(){
+  const t=fmtTime(currentTimerSec());
+  $('timer').textContent=t;$('studentTimer').textContent='⏱ '+t;
+  $('studentTimer').classList.toggle('hidden',!(currentTimerSec()>0||state.timerRunning));
+}
+setInterval(renderTimer,1000);
 function startClass(student,mode){
   CUR_STUDENT=student;MODE=mode;
   $('entryView').classList.add('hidden');$('appView').classList.add('hidden');$('classView').classList.remove('hidden');
@@ -594,6 +682,13 @@ function startClass(student,mode){
   $('duaNav').classList.toggle('hidden',mode==='student');
   $('hadithNav').classList.toggle('hidden',mode==='student');
   $('waLink').value=LINKS.wa;$('meetLink').value=LINKS.meet;$('zoomLink').value=LINKS.zoom;
+  $('qExtraTools').classList.toggle('hidden',mode==='student');
+  const rec=studentRecord();
+  if(mode==='teacher'&&rec){state.stars=rec.stars||0;state.homework=rec.homework||'';
+    $('homeworkNote').value=state.homework;
+    $('bookmarkInfo').textContent=rec.bookmark?('🔖 Saved place: Surah '+SURAH_NAMES[rec.bookmark.surah-1]+', verse '+(rec.bookmark.verse+1)):'';
+  }
+  renderStars();renderHomeworkBox();renderTimer();updateHomework();
   updateStudentLink();renderJoinButtons();
   if(!CUR)loadSurah(1,true);
   connectSync(student.code);
@@ -689,12 +784,21 @@ $('prevWord').onclick=()=>{if(state.word>0)state.word--;else if(state.verse>0){s
   renderVerse();queuePublish();};
 $('nextVerse').onclick=()=>{if(CUR&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;renderVerse();queuePublish();}};
 $('prevVerse').onclick=()=>{if(state.verse>0){state.verse--;state.word=-1;renderVerse();queuePublish();}};
+$('verseGo').onclick=()=>{if(MODE!=='teacher'||!CUR)return;const n=parseInt($('verseJump').value,10);
+  if(n>=1&&n<=CUR.verses.length){state.verse=n-1;state.word=-1;renderVerse();queuePublish();}};
+$('bookmarkSave').onclick=()=>{if(MODE!=='teacher')return;const rec=studentRecord();if(!rec)return;
+  rec.bookmark={surah:state.surah,verse:state.verse};saveStudentRecord();
+  $('bookmarkInfo').textContent='🔖 Saved place: Surah '+SURAH_NAMES[state.surah-1]+', verse '+(state.verse+1);};
+$('bookmarkGo').onclick=async()=>{if(MODE!=='teacher')return;const rec=studentRecord();
+  if(!rec||!rec.bookmark)return;await loadSurah(rec.bookmark.surah);
+  state.verse=Math.min(rec.bookmark.verse,CUR?CUR.verses.length-1:0);state.word=-1;renderVerse();queuePublish();};
+$('repeatVerse').onclick=()=>{state.repeat=!state.repeat;$('repeatVerse').classList.toggle('active',state.repeat);queuePublish();};
 let audio=new Audio(),playAll=false;
 function ayahUrl(){return'https://cdn.islamic.network/quran/audio/128/'+$('reciterSelect').value+'/'+(CUR.first+state.verse)+'.mp3';}
 $('playVerse').onclick=()=>{if(!CUR)return;playAll=false;audio.src=ayahUrl();audio.play().catch(()=>$('audioStatus').textContent='Audio could not play.');};
 $('playSurah').onclick=()=>{if(!CUR)return;playAll=true;audio.src=ayahUrl();audio.play().catch(()=>{});};
-$('stopAudio').onclick=()=>{playAll=false;audio.pause();};
-audio.onended=()=>{if(playAll&&CUR&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;renderVerse();queuePublish();audio.src=ayahUrl();audio.play().catch(()=>{});}else playAll=false;};
+$('stopAudio').onclick=()=>{playAll=false;state.repeat=false;$('repeatVerse').classList.remove('active');audio.pause();};
+audio.onended=()=>{if(state.repeat&&CUR){audio.src=ayahUrl();audio.play().catch(()=>{});return;}if(playAll&&CUR&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;renderVerse();queuePublish();audio.src=ayahUrl();audio.play().catch(()=>{});}else playAll=false;};
 
 /* Qaida */
 const qaidaItems=[];
@@ -846,11 +950,19 @@ $('prevHadith').onclick=()=>{state.hadith=Math.max(0,state.hadith-1);renderHadit
 renderDua();renderHadith();
 
 /* record */
-let timerSec=0,timerInt=null,attendance='';
-$('timerBtn').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('timerBtn').textContent='Start timer';}
-  else{timerInt=setInterval(()=>{timerSec++;$('timer').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0');},1000);
-  $('timerBtn').textContent='Pause';}};
-$('timerReset').onclick=()=>{timerSec=0;$('timer').textContent='00:00';};
+let attendance='';
+$('timerBtn').onclick=()=>{
+  if(state.timerRunning){state.timerBase=currentTimerSec();state.timerRunning=false;state.timerTs=0;$('timerBtn').textContent='Start timer';}
+  else{state.timerTs=Date.now();state.timerRunning=true;$('timerBtn').textContent='Pause';}
+  renderTimer();queuePublish();};
+$('timerReset').onclick=()=>{state.timerBase=0;state.timerRunning=false;state.timerTs=0;
+  $('timerBtn').textContent='Start timer';renderTimer();queuePublish();};
+$('giveStar').onclick=()=>{state.stars=(state.stars||0)+1;renderStars(true);
+  const rec=studentRecord();if(rec){rec.stars=state.stars;saveStudentRecord();}queuePublish();};
+$('takeStar').onclick=()=>{state.stars=Math.max(0,(state.stars||0)-1);renderStars();
+  const rec=studentRecord();if(rec){rec.stars=state.stars;saveStudentRecord();}queuePublish();};
+document.querySelectorAll('#noteTemplates .chip').forEach(c=>c.onclick=()=>{
+  const box=$('progressNote');box.value=box.value?box.value+' '+c.dataset.note:c.dataset.note;updateHomework();});
 document.querySelectorAll('#attRow .chip').forEach(c=>c.onclick=()=>{attendance=c.dataset.att;
   document.querySelectorAll('#attRow .chip').forEach(x=>x.classList.toggle('active',x===c));updateHomework();});
 function updateHomework(){
@@ -859,10 +971,16 @@ function updateHomework(){
     +($('homeworkNote').value?'Homework: '+$('homeworkNote').value:'');
   $('sendHomework').href='https://wa.me/?text='+encodeURIComponent(txt);
 }
-['progressNote','homeworkNote'].forEach(id=>$(id).addEventListener('input',updateHomework));
+['progressNote','homeworkNote'].forEach(id=>$(id).addEventListener('input',()=>{
+  state.homework=$('homeworkNote').value;renderHomeworkBox();updateHomework();queuePublish();}));
 $('finishClass').onclick=()=>{
-  const rec={date:new Date().toLocaleString('en-GB'),student:CUR_STUDENT.name,
-    teacher:ME.role==='owner'?'Owner':ME.name,attendance,note:$('progressNote').value};
+  const lesson=CUR?('Surah '+CUR.name+', verse '+(state.verse+1)):'';
+  const srec=studentRecord();
+  if(srec){srec.stars=state.stars||0;srec.homework=$('homeworkNote').value;
+    srec.lastLesson=lesson;srec.bookmark={surah:state.surah,verse:state.verse};saveStudentRecord();}
+  const rec={date:new Date().toLocaleString('en-GB'),iso:new Date().toISOString(),student:CUR_STUDENT.name,
+    teacher:ME.role==='owner'?'Owner':ME.name,attendance,note:$('progressNote').value,
+    homework:$('homeworkNote').value,stars:state.stars||0,lesson,duration:fmtTime(currentTimerSec())};
   if(ME.role==='owner'){SYS.history.push(rec);saveSys();}
   else{TDEV.history.push(rec);saveT();}
   $('exitClass').click();
