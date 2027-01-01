@@ -2,328 +2,230 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noor Ul Huda Classroom — Interactive Quran &amp; Qaida</title>
-<meta name="description" content="Noor Ul Huda Online Quran Academy interactive classroom: Quran and Noorani Qaida viewer with live word highlighting, whiteboard, and one-tap class joining.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Ul Huda — Academy System</title>
+<meta name="description" content="Noor Ul Huda Online Quran Academy — academy system: teachers, students and live interactive classroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Manrope:wght@400;600;700;800&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
-:root{--emerald:#022C22;--emerald2:#064E3B;--emerald3:#065F46;--gold:#D4AF37;--gold2:#b89728;--cream:#FFFFFF;--ink:#17211D;--muted:#53655D;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--arabic:'Amiri Quran','Scheherazade New',serif}
+:root{--deep:#022C22;--emerald:#064E3B;--green:#065F46;--gold:#D4AF37;--gold2:#b89728;--ivory:#F8F7F1;--ink:#17211D;--muted:#53655D;--border:#DDE5DF;--red:#b3261e}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);background:#F8F7F1;color:var(--ink);min-height:100vh}
-header{padding:26px 18px 30px;text-align:center;color:#fff;position:relative;background:radial-gradient(ellipse 70% 90% at 50% -10%,rgba(212,175,55,.28),transparent 60%),linear-gradient(165deg,#022C22 0%,#064E3B 58%,#065F46 100%);border-bottom:3px solid #D4AF37;overflow:hidden}
-header::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(212,175,55,.20) 1.2px,transparent 1.6px);background-size:26px 26px;opacity:.55;pointer-events:none}
-header>*{position:relative;z-index:1}
-header .crest{width:74px;height:74px;border-radius:50%;object-fit:cover;border:3px solid #D4AF37;box-shadow:0 10px 30px rgba(0,0,0,.4);margin-bottom:12px;background:#fff}
-header .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:800}
-header h1{font-family:var(--serif);font-size:clamp(28px,6vw,44px);font-weight:700;line-height:1.08;margin:8px 0 4px}
-header h1 em{color:var(--gold);font-style:italic}
-header p{color:#DDE5DF;font-size:14px}
-.goldline{height:2px;width:min(420px,80%);margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.wrap{max-width:980px;margin:0 auto;padding:20px 14px 40px}
-.card{background:#FFFFFF;border:1px solid #DDE5DF;border-radius:20px;box-shadow:0 14px 40px rgba(2,44,34,.10);padding:20px;margin-bottom:16px}
-.card h2{font-family:var(--serif);font-size:22px;margin-bottom:4px}
-.card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
-label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
-input,select{width:100%;padding:13px 14px;border:1.5px solid #DDE5DF;border-radius:12px;font-family:var(--sans);font-size:15px;background:#fff;color:var(--ink)}
-input:focus,select:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.35)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:var(--sans);font-weight:800;font-size:15px;padding:14px 20px;border-radius:14px;text-decoration:none;transition:transform .15s,box-shadow .15s}
-.btn:active{transform:scale(.98)}
-.btn-gold{background:linear-gradient(135deg,#e9cf7a,var(--gold) 45%,var(--gold2));color:#3a2c04;box-shadow:0 10px 24px rgba(184,151,40,.35);width:100%}
-.btn-green{background:linear-gradient(135deg,var(--emerald3),var(--emerald2));color:#fff;width:100%}
-.btn-ghost{background:#eef5f0;color:var(--emerald2);border:1.5px solid #DDE5DF}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.linkbox{display:none;margin-top:14px;background:#f2f8f4;border:1.5px dashed var(--emerald3);border-radius:14px;padding:14px}
-.linkbox .url{word-break:break-all;font-size:13px;background:#fff;border:1px solid #DDE5DF;border-radius:10px;padding:10px;margin:8px 0}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
-.tab{flex:1;padding:12px;border-radius:12px;border:1.5px solid #DDE5DF;background:#fff;font-weight:800;font-family:var(--sans);cursor:pointer;color:var(--muted)}
-.tab.active{background:linear-gradient(135deg,var(--emerald3),var(--emerald2));color:#fff;border-color:transparent}
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
-.controls select{width:auto;flex:1;min-width:150px}
-.chip{padding:9px 14px;border-radius:999px;border:1.5px solid #DDE5DF;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--sans)}
-.chip.active{background:var(--emerald);color:var(--gold);border-color:var(--emerald)}
-.verse-box{background:linear-gradient(180deg,#fffef9,#fdf6e0);border:1px solid rgba(184,151,40,.45);border-radius:16px;padding:26px 18px;text-align:center}
-.surah-name{font-family:var(--serif);font-size:20px;color:var(--emerald2)}
-.verse-no{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 14px}
-.arabic{direction:rtl;font-family:var(--arabic);line-height:2.1;color:#17211D}
-.word{display:inline-block;padding:2px 6px;border-radius:10px;cursor:pointer;transition:background .15s,color .15s}
-.word:hover{background:#f3e5b8}
-.word.hl{background:linear-gradient(135deg,#e9cf7a,var(--gold));color:#3a2c04;box-shadow:0 4px 14px rgba(184,151,40,.45)}
-.translit{margin-top:14px;font-style:italic;color:#476355;font-size:15px}
-.translation{margin-top:6px;color:var(--muted);font-size:14px}
-.navrow{display:flex;gap:8px;margin-top:14px}
-.navrow .btn{flex:1;padding:12px}
-.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;direction:rtl}
-.letter{background:#fff;border:1.5px solid #DDE5DF;border-radius:14px;padding:14px 4px 8px;text-align:center;cursor:pointer;transition:all .15s}
-.letter .g{font-family:var(--arabic);font-size:34px;line-height:1.4}
-.letter .n{font-size:11px;color:var(--muted);font-weight:700;direction:ltr}
-.letter.hl{background:linear-gradient(135deg,#e9cf7a,var(--gold));border-color:var(--gold2);transform:translateY(-3px);box-shadow:0 10px 20px rgba(184,151,40,.4)}
-.dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}.dash button{background:#FFFFFF;border:1.5px solid rgba(212,175,55,.6);border-radius:16px;padding:16px 8px;font-family:var(--sans);font-weight:800;color:var(--emerald);cursor:pointer;font-size:14px;box-shadow:0 10px 26px rgba(2,44,34,.10)}.dash button span{display:block;font-size:24px;margin-bottom:4px}.audiobar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.audiobar select{width:auto;flex:1;min-width:170px}.qaida-lesson{margin-top:18px}.qaida-lesson h3{font-family:var(--serif);color:var(--emerald2);margin-bottom:4px}.joining{margin-top:16px;background:#f2f8f4;border-radius:14px;padding:16px;text-align:center}
-.joining .arabic{font-size:34px}
-canvas#board{width:100%;height:340px;background:#fff;border:1.5px solid #DDE5DF;border-radius:14px;touch-action:none;cursor:crosshair}
-.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #cfdcd3;cursor:pointer}
-.sw.active{box-shadow:0 0 0 3px var(--gold2)}
-.callcard{text-align:center}
-.joinbtns{display:grid;gap:10px;margin-top:6px}
-.joinbtns .btn{font-size:17px;padding:18px}
-.btn-meet{background:linear-gradient(135deg,#2f7de1,#1a5fc0);color:#fff;width:100%}
-.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;width:100%}
-.joinbtns .btn{min-height:60px;font-size:17px;border-radius:16px;box-shadow:0 12px 26px rgba(2,44,34,.18)}
-.joinbtns .btn .plat{font-size:22px;line-height:1}
-.btn-addlink{background:#fff;border:2px dashed #D4AF37;color:#064E3B;width:100%}
-.btn-addlink:hover{background:#fbf5df}
-.btn-zoom{background:linear-gradient(135deg,#3b8bff,#0b5cff);color:#fff;width:100%}
-.callfield{position:relative}
-.callfield .saved{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--emerald2);display:none}
-.callfield.has .saved{display:block}
-.callfield.has input{border-color:#9fd3b8;background:#f4fbf6}
-.hint{font-size:12px;color:var(--muted);margin-top:5px}
-ol.steps{margin:8px 0 4px 20px;line-height:1.9}
-ol.steps b{color:var(--emerald2)}
-.btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
-.card{transition:box-shadow .25s}
-input::placeholder,textarea::placeholder{color:#9db4a7}
-:focus-visible{outline:3px solid rgba(212,175,55,.8);outline-offset:2px}
-.callcard .big{font-size:17px;padding:18px}
-.safety{background:#fbf5df;border:1px solid rgba(212,175,55,.65);color:#17211D;border-radius:14px;padding:14px 16px;font-size:13px;margin-bottom:16px}
-footer{text-align:center;color:#53655D;font-size:12px;padding:0 18px 34px;line-height:1.7}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh}
 .hidden{display:none!important}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.card{animation:rise .5s ease both}.wrap .card:nth-child(2){animation-delay:.05s}.wrap .card:nth-child(3){animation-delay:.1s}.wrap .card:nth-child(4){animation-delay:.15s}
-.backlink{display:inline-flex;align-items:center;gap:6px;color:#f5e9c4;text-decoration:none;font-weight:800;font-size:13px;border:1.5px solid rgba(212,175,55,.55);padding:9px 16px;border-radius:999px;margin-bottom:14px;background:rgba(255,255,255,.06)}
-.backlink:hover{background:rgba(212,175,55,.18)}
-header h1{text-shadow:0 3px 24px rgba(0,0,0,.45)}header p{font-weight:600}
-.btn{min-height:52px}.chip{min-height:44px}.tab{min-height:50px}
-.iconbtn{border:1.5px solid #DDE5DF;background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14px;flex:none}
-.hist-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #DDE5DF;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:13px}
-.hist-row b{font-size:14px}.hist-row span{color:var(--muted)}
-details.help{background:#f2f8f4;border:1.5px solid #DDE5DF;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.75}
-details.help summary{font-weight:800;cursor:pointer;color:var(--emerald2)}
-.empty{text-align:center;padding:22px 12px;color:var(--muted);background:#fbf7e8;border:1.5px dashed rgba(184,151,40,.55);border-radius:14px;font-size:14px}
-@media(prefers-reduced-motion:reduce){.card{animation:none}}
-.badge{display:inline-block;background:var(--emerald);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-
-.student-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #DDE5DF;border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.student-row .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--emerald3),var(--emerald2));color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:18px;flex:none}
-.student-row .meta{flex:1;min-width:0}.student-row .meta b{display:block}
-.student-row .meta span{font-size:12px;color:var(--muted)}
-.student-row .btn{padding:10px 14px;font-size:13px}
-textarea{width:100%;padding:12px 14px;border:1.5px solid #DDE5DF;border-radius:12px;font-family:var(--sans);font-size:14px;min-height:70px;resize:vertical}
-.timer{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--emerald2);text-align:center}
-.locknote{background:#fdf6e0;border:1px solid rgba(184,151,40,.5);border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
-@media(max-width:560px){.card{padding:16px}canvas#board{height:280px}}
+header{background:linear-gradient(160deg,var(--deep),var(--emerald) 60%,var(--green));color:#fff;padding:22px 16px 20px;text-align:center;position:relative;border-bottom:3px solid var(--gold)}
+header .crest{width:54px;height:54px;margin:0 auto 8px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(212,175,55,.12)}
+header .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:800}
+header h1{font-family:Fraunces,serif;font-size:clamp(24px,5vw,36px);font-weight:700;margin-top:4px}
+header h1 em{color:var(--gold)}
+header .back{position:absolute;left:12px;top:14px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:999px}
+#syncPill{position:absolute;right:12px;top:14px;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+#syncPill.live{background:#0a7a42;border-color:#0a7a42}
+.wrap{max-width:880px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 10px 30px rgba(2,44,34,.07)}
+.card h2{font-family:Fraunces,serif;font-size:23px;color:var(--emerald)}
+.badge{display:inline-block;background:rgba(212,175,55,.18);color:#7a5f10;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.55}
+label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--emerald)}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:12px;padding:14px 18px;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s;width:100%}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231a02;box-shadow:0 8px 20px rgba(212,175,55,.35)}
+.btn-green{background:var(--emerald);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--border);color:var(--emerald)}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff}
+.btn-meet{background:linear-gradient(135deg,#1a73e8,#1557b0);color:#fff}
+.btn-zoom{background:linear-gradient(135deg,#2D8CFF,#0B5CFF);color:#fff}
+.btn-sm{width:auto;padding:9px 14px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.rolegrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:640px){.rolegrid{grid-template-columns:repeat(3,1fr)}}
+.rolecard{border:2px solid var(--border);border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
+.rolecard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 24px rgba(2,44,34,.1)}
+.rolecard .ic{font-size:36px}.rolecard b{display:block;font-family:Fraunces,serif;font-size:20px;color:var(--emerald);margin-top:6px}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.menu button{flex:0 0 auto;border:1.5px solid var(--border);background:#fff;color:var(--emerald);font:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer}
+.menu button.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--ivory);border:1px solid var(--border);border-radius:14px;padding:16px 8px;text-align:center}
+.stat b{font-family:Fraunces,serif;font-size:30px;color:var(--emerald);display:block}
+.stat span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-top:10px;background:#fff;flex-wrap:wrap}
+.item .grow{flex:1;min-width:140px}
+.item b{color:var(--emerald)}
+.item small{color:var(--muted);display:block;margin-top:2px}
+.iconbtn{border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:15px}
+.empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:14px}
+.linkbox{background:var(--ivory);border:1.5px dashed var(--gold);border-radius:14px;padding:14px;margin-top:12px}
+.linkbox .url{word-break:break-all;font-size:13px;color:var(--emerald);font-weight:700;margin:8px 0}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{flex:1;border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:13px 6px;font:inherit;font-weight:800;color:var(--emerald);cursor:pointer;font-size:14px}
+.tab.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.chip{border:1.5px solid var(--border);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--emerald)}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#231a02}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtools select{flex:2;min-width:180px;width:auto}
+.surah-name{font-family:Fraunces,serif;font-size:24px;color:var(--emerald);text-align:center;margin-top:16px}
+.verse-no{text-align:center;color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.1em}
+.arabic{font-family:Amiri,serif;font-size:40px;line-height:2;text-align:center;direction:rtl;padding:14px 6px}
+.arabic .w{cursor:pointer;padding:2px 6px;border-radius:10px;transition:.15s}
+.arabic .w.hl{background:linear-gradient(135deg,var(--gold),#ecd27a);color:#231a02;box-shadow:0 4px 14px rgba(212,175,55,.5)}
+.translit{text-align:center;color:var(--muted);font-style:italic}
+.translation{text-align:center;margin-top:6px;font-size:16px}
+.navrow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.navrow .btn{flex:1;width:auto;min-width:110px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px;margin-top:12px}
+.letter{border:1.5px solid var(--border);border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;background:#fff}
+.letter .ar{font-family:Amiri,serif;font-size:34px;display:block}
+.letter small{color:var(--muted);font-weight:700}
+.letter.hl{background:linear-gradient(135deg,var(--gold),#ecd27a);border-color:var(--gold)}
+.qaida-lesson{margin-top:18px}
+.qaida-lesson h3{font-family:Fraunces,serif;color:var(--emerald);font-size:18px}
+#board{width:100%;height:380px;border:2px solid var(--border);border-radius:14px;background:#fff;touch-action:none;margin-top:10px}
+.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--border);cursor:pointer}
+.sw.active{box-shadow:0 0 0 3px var(--gold)}
+.joinbtns{display:grid;gap:10px;margin-top:14px}
+.joinbtns .btn{padding:17px;font-size:16px;border-radius:14px}
+.timer{font-family:Fraunces,serif;font-size:40px;color:var(--emerald);text-align:center}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <a class="backlink" href="/">← Back to website</a><br><img class="crest" src="/noor-ul-huda-logo.png" alt="Noor Ul Huda Online Quran Academy logo">
-  <div class="eyebrow" id="academyName">Noor Ul Huda Online Quran Academy</div>
-  <h1>Interactive <em>Classroom</em></h1>
-  <p>Quran &amp; Noorani Qaida viewer · live word highlighting · whiteboard · one-tap joining</p>
-  <div class="goldline"></div>
+  <a class="back" href="/">← Website</a>
+  <div id="syncPill" class="hidden">● Offline</div>
+  <div class="crest">🕌</div>
+  <div class="eyebrow">Noor Ul Huda Online Quran Academy</div>
+  <h1>Academy <em>System</em></h1>
 </header>
-
 <div class="wrap">
-  <div class="safety" id="safetyNote">🛡️ <b>Student safety:</b> this page shows only the lesson content and the class join button your teacher shared. No personal contact details are displayed here.</div>
 
-  <!-- TEACHER SIGN-IN / ACCESS -->
-  <nav class="dash" aria-label="Classroom sections">
-    <button data-go="students"><span>👥</span>My Students</button>
-    <button data-go="quran"><span>📖</span>Quran Library</button>
-    <button data-go="qaida"><span>🔤</span>Noorani Qaida</button>
-    <button data-go="board"><span>✏️</span>Whiteboard</button>
-    <button data-go="history"><span>🗂️</span>Past Classes</button>
-    <button data-go="help"><span>❓</span>Help</button>
-  </nav>
-
-  <section class="card" id="signinCard">
-    <span class="badge">Teacher access</span>
-    <h2 style="margin-top:10px">Teacher sign-in</h2>
-    <p class="sub">Each teacher sees only their own students. A student's class link opens only that student's class — no other teacher or student can enter it.</p>
-    <label for="teacherName">Teacher name</label>
-    <input id="teacherName" placeholder="e.g. Ustadha Maryam" autocomplete="name">
-    <label for="teacherPin">Teacher PIN (4 digits)</label>
-    <input id="teacherPin" placeholder="••••" inputmode="numeric" maxlength="4" type="password">
-    <div style="height:14px"></div>
-    <button class="btn btn-gold" id="signinBtn">Sign in to my classroom</button>
-    <details class="help" open><summary>⭐ First time here? Read this — it takes 1 minute</summary>
-    <ol class="steps">
-    <li><b>Make your account:</b> write your name above and choose any <b>4-digit PIN</b> you will remember (example: 1234). Tap <b>Sign in</b>. That is your account — nothing else to fill.</li>
-    <li><b>Next time:</b> write the <b>same name and same PIN</b>. Your classroom opens with your students.</li>
-    <li><b>Add your students:</b> write each student's name and tap Add. Students you add are <b>yours only</b> — no other teacher can see them.</li>
-    <li><b>Save your call links once:</b> paste your WhatsApp, Google Meet or Zoom link below. They stay saved on this phone/computer.</li>
-    <li><b>Start class:</b> tap <b>Start class</b> next to a student, then <b>Create student link</b>. Every student gets their <b>own private link</b>.</li>
-    <li><b>Send it:</b> tap <b>Share on WhatsApp</b> and send the link to the parent. The student taps the link, sees the lesson, and joins the call with one tap — no app needed for the lesson page.</li>
-    </ol>
-    ⚠️ Remember your PIN. If you forget it, sign in with your name and a new PIN and add your students again.</details>
-    <div class="locknote">🔒 Access model: <b>Owner</b> manages everything · <b>Teacher</b> sees only their assigned students · <b>Student</b> link opens only their own class. Full account enforcement connects to the academy register in Phase 2.</div>
-  </section>
-
-  <section class="card hidden" id="myStudentsCard">
-    <span class="badge" id="teacherBadge">My students</span>
-    <h2 style="margin-top:10px">My Students</h2>
-    <p class="sub">Only students assigned to you appear here. Each student has a unique class code and their own private link.</p>
-    <div id="studentList"></div>
-    <label for="academySetting">Academy name shown on this page</label>
-    <div class="row"><input id="academySetting" placeholder="Noor Ul Huda Online Quran Academy" style="flex:2">
-    <button class="btn btn-ghost" id="saveAcademy" style="flex:1">Save</button></div>
-    <div style="height:10px"></div>
-    <button class="btn btn-ghost" id="signOut" style="width:100%">Sign out</button>
-    <label for="newStudent">Add student (assigned to you)</label>
-    <div class="row"><input id="newStudent" placeholder="Student name" style="flex:2">
-    <button class="btn btn-green" id="addStudent" style="flex:1;width:auto">Add</button></div>
-  </section>
-
-  <!-- TEACHER SETUP -->
-  <section class="card" id="teacherSetup">
-    <span class="badge">Teacher</span>
-    <h2 style="margin-top:10px">Start a class</h2>
-    <p class="sub">Save your free call links <b>once</b> — they stay on this device. Your student sees a clear join button for each link you save, and joins from the browser with no app needed for the lesson page.</p>
-    <label for="classTitle">Class title</label>
-    <input id="classTitle" placeholder="e.g. Hifz class — Ahmed" autocomplete="off">
-    <label for="waLink">💬 WhatsApp call link</label>
-    <div class="callfield" id="waField"><input id="waLink" placeholder="https://wa.me/923001234567" autocomplete="off" inputmode="url"><span class="saved">Saved ✓</span></div>
-    <p class="hint">Your WhatsApp number link, e.g. https://wa.me/923001234567</p>
-    <label for="meetLink">🎥 Google Meet link</label>
-    <div class="callfield" id="meetField"><input id="meetLink" placeholder="https://meet.google.com/abc-defg-hij" autocomplete="off" inputmode="url"><span class="saved">Saved ✓</span></div>
-    <label for="zoomLink">🎥 Zoom link (optional)</label>
-    <div class="callfield" id="zoomField"><input id="zoomLink" placeholder="https://zoom.us/j/1234567890" autocomplete="off" inputmode="url"><span class="saved">Saved ✓</span></div>
-    <div style="height:14px"></div>
-    <button class="btn btn-gold" id="createClass">Create student link</button>
-    <div class="linkbox" id="linkBox">
-      <b>Student link</b> — send this to your student or parent:
-      <div class="url" id="studentUrl"></div>
-      <div class="row">
-        <button class="btn btn-ghost" id="copyLink">Copy link</button>
-        <a class="btn btn-wa" id="waShare" target="_blank" rel="noopener">Share on WhatsApp</a>
-      </div>
+  <!-- ENTRY -->
+  <section class="card" id="entryView">
+    <span class="badge">Sign in</span>
+    <div class="rolegrid">
+      <div class="rolecard" id="roleOwner"><span class="ic">👑</span><b>Owner</b></div>
+      <div class="rolecard" id="roleTeacher"><span class="ic">🧑‍🏫</span><b>Teacher</b></div>
+      <div class="rolecard" id="roleStudent"><span class="ic">🎒</span><b>Student</b></div>
+    </div>
+    <div id="entryForm" class="hidden">
+      <label id="entryNameLabel">Name</label>
+      <input id="entryName" autocomplete="name">
+      <div id="entryPinWrap"><label>PIN (4 digits)</label>
+      <input id="entryPin" inputmode="numeric" maxlength="4" type="password" placeholder="••••"></div>
+      <div id="entryCodeWrap" class="hidden"><label>Class code</label>
+      <input id="entryCode" autocomplete="off"></div>
+      <p class="sub" id="entryMsg" style="color:var(--red);font-weight:700"></p>
+      <button class="btn btn-gold" id="entryBtn" style="margin-top:16px">Enter</button>
     </div>
   </section>
 
-  <!-- CALL PANEL -->
-  <section class="card callcard" id="callPanel">
-    <span class="badge" id="roleBadge">Classroom</span>
-    <h2 id="callTitle" style="margin-top:10px">Your class</h2>
-    <p class="sub" id="callSub">Tap below to join the live call, then follow the lesson on this page.</p>
-    <div class="joinbtns" id="joinBtns"></div>
-    <p class="sub" id="noCall" style="margin-top:10px"></p>
-  </section>
+  <!-- APP SHELL -->
+  <div id="appView" class="hidden">
+    <nav class="menu" id="menu"></nav>
+    <div id="panels"></div>
+  </div>
 
-  <!-- LESSON -->
-  <section class="card" id="lessonCard">
-    <div class="tabs">
-      <button class="tab active" id="tabQuran">📖 Quran</button>
-      <button class="tab" id="tabQaida">🔤 Noorani Qaida</button>
-      <button class="tab" id="tabBoard">✏️ Whiteboard</button>
-    </div>
-
-    <div id="paneQuran">
-      <div class="controls">
-        <select id="surahSelect" aria-label="Choose Surah"></select>
-        <button class="chip active" id="viewWord">Word view</button>
-        <button class="chip" id="viewVerse">Verse view</button>
-        <button class="chip active" id="toggleTrans">Translation</button>
-        <button class="chip" id="fontDown">A−</button>
-        <button class="chip" id="fontUp">A+</button>
+  <!-- CLASSROOM -->
+  <div id="classView" class="hidden">
+    <section class="card">
+      <span class="badge" id="classBadge">Classroom</span>
+      <h2 id="classTitle" style="margin-top:8px">Class</h2>
+      <div class="joinbtns" id="joinBtns"></div>
+      <div id="teacherClassTools" class="hidden">
+        <div class="linkbox">
+          <b style="color:var(--emerald)">Student link</b>
+          <div class="url" id="studentUrl"></div>
+          <div class="row"><button class="btn btn-ghost" id="copyLink">Copy link</button>
+          <a class="btn btn-wa" id="waShare" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+        </div>
+        <label>WhatsApp call link / number</label>
+        <input id="waLink" placeholder="https://wa.me/923001234567" inputmode="url">
+        <label>Google Meet link</label>
+        <input id="meetLink" placeholder="https://meet.google.com/abc-defg-hij" inputmode="url">
+        <label>Zoom link</label>
+        <input id="zoomLink" placeholder="https://zoom.us/j/1234567890" inputmode="url">
       </div>
-      <div class="verse-box">
+    </section>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="quran">📖 Quran</button>
+        <button class="tab" data-tab="qaida">🔤 Qaida</button>
+        <button class="tab" data-tab="board">✏️ Whiteboard</button>
+      </div>
+      <div id="paneQuran">
+        <div class="qtools">
+          <select id="surahSelect" aria-label="Choose Surah"></select>
+          <button class="chip active" id="viewWord">Word view</button>
+          <button class="chip" id="viewVerse">Verse view</button>
+          <button class="chip active" id="toggleTrans">Translation</button>
+          <button class="chip" id="fontDown">A−</button>
+          <button class="chip" id="fontUp">A+</button>
+        </div>
         <div class="surah-name" id="surahName"></div>
         <div class="verse-no" id="verseNo"></div>
         <div class="arabic" id="arabicText"></div>
         <div class="translit" id="translit"></div>
         <div class="translation" id="translation"></div>
+        <div class="navrow" id="qNav">
+          <button class="btn btn-ghost" id="prevVerse">← Prev verse</button>
+          <button class="btn btn-ghost" id="prevWord">Prev word</button>
+          <button class="btn btn-gold" id="nextWord">Next word →</button>
+          <button class="btn btn-ghost" id="nextVerse">Next verse →</button>
+        </div>
+        <div class="qtools" style="margin-top:16px">
+          <select id="reciterSelect" aria-label="Choose reciter" style="flex:2">
+            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+            <option value="ar.husary">Mahmoud Khalil Al-Husary</option>
+            <option value="ar.minshawi">Mohamed Siddiq El-Minshawi</option>
+          </select>
+          <button class="chip" id="playVerse">▶ Verse</button>
+          <button class="chip" id="playSurah">▶▶ Surah</button>
+          <button class="chip" id="stopAudio">⏹</button>
+        </div>
+        <p class="sub" id="audioStatus"></p>
       </div>
-      <div class="navrow">
-        <button class="btn btn-ghost" id="prevVerse">← Prev verse</button>
-        <button class="btn btn-ghost" id="prevWord">Prev word</button>
-        <button class="btn btn-gold" id="nextWord" style="width:auto">Next word →</button>
-        <button class="btn btn-ghost" id="nextVerse">Next verse →</button>
+      <div id="paneQaida" class="hidden">
+        <div class="letters" id="letters"></div>
+        <div id="qaidaLessons"></div>
       </div>
-      <div class="audiobar">
-        <select id="reciterSelect" aria-label="Choose reciter">
-          <option value="ar.alafasy">🎙️ Mishary Rashid Alafasy</option>
-          <option value="ar.husary">🎙️ Mahmoud Khalil Al-Husary</option>
-          <option value="ar.minshawi">🎙️ Mohamed Siddiq El-Minshawi</option>
-        </select>
-        <button class="chip" id="playVerse">▶ Play verse</button>
-        <button class="chip" id="playSurah">▶▶ Play surah</button>
-        <button class="chip" id="stopAudio">⏹ Stop</button>
+      <div id="paneBoard" class="hidden">
+        <div class="swatches" id="swatches"></div>
+        <canvas id="board"></canvas>
+        <div class="navrow" id="boardTools">
+          <button class="btn btn-ghost" id="eraserBtn">Eraser</button>
+          <button class="btn btn-ghost" id="clearBoard">Clear board</button>
+        </div>
       </div>
-      <p class="sub" id="audioStatus" style="margin-top:8px"></p>
-      <p class="sub" style="margin-top:12px" id="teacherHint">Teacher: tap any word to highlight it in gold for your student.</p>
-    </div>
+    </section>
 
-    <div id="paneQaida" class="hidden">
-      <p class="sub">Tap a letter to highlight it. Read each letter with its correct sound.</p>
-      <div class="letters" id="letters"></div>
-      <div class="joining">
-        <b>Joining letters — how letters connect</b>
-        <div class="arabic">بَـا &nbsp;·&nbsp; تَـا &nbsp;·&nbsp; كِـتَـاب &nbsp;·&nbsp; قَـلَـم &nbsp;·&nbsp; مَسْـجِـد</div>
-        <p class="sub" style="margin:6px 0 0">baa · taa · kitaab (book) · qalam (pen) · masjid</p>
+    <section class="card hidden" id="recordCard">
+      <span class="badge">Class record</span>
+      <div class="timer" id="timer">00:00</div>
+      <div class="row"><button class="btn btn-ghost" id="timerBtn">Start timer</button>
+      <button class="btn btn-ghost" id="timerReset">Reset</button></div>
+      <label>Attendance</label>
+      <div class="row" id="attRow">
+        <button class="chip" data-att="Present">Present</button>
+        <button class="chip" data-att="Late">Late</button>
+        <button class="chip" data-att="Absent">Absent</button>
       </div>
-      <div id="qaidaLessons"></div>
-    </div>
-
-    <div id="paneBoard" class="hidden">
-      <div class="swatches" id="swatches"></div>
-      <canvas id="board"></canvas>
-      <div class="navrow">
-        <button class="btn btn-ghost" id="eraserBtn">Eraser</button>
-        <button class="btn btn-ghost" id="clearBoard">Clear board</button>
-      </div>
-    </div>
-  </section>
-  <section class="card hidden" id="recordCard">
-    <span class="badge">Lesson record</span>
-    <h2 style="margin-top:10px">Class notes &amp; progress</h2>
-    <p class="sub">Extra tools for every class: timer, attendance, progress tick, and a homework note you can send to the parent on WhatsApp.</p>
-    <div class="timer" id="timer">00:00</div>
-    <div class="row" style="margin:10px 0">
-      <button class="btn btn-ghost" id="timerBtn">Start timer</button>
-      <button class="btn btn-ghost" id="timerReset">Reset</button>
-    </div>
-    <label>Attendance</label>
-    <div class="row" id="attRow">
-      <button class="chip" data-att="Present">✅ Present</button>
-      <button class="chip" data-att="Late">🕐 Late</button>
-      <button class="chip" data-att="Absent">❌ Absent</button>
-    </div>
-    <label for="progressNote">Progress today (what was covered)</label>
-    <textarea id="progressNote" placeholder="e.g. Surah Al-Ikhlas verses 1–2, Tajweed of noon sakinah"></textarea>
-    <label for="homeworkNote">Homework note for parent</label>
-    <textarea id="homeworkNote" placeholder="e.g. Please practise Surah Al-Ikhlas 5 times daily"></textarea>
-    <div style="height:12px"></div>
-    <a class="btn btn-wa" id="sendHomework" target="_blank" rel="noopener">Send homework note on WhatsApp</a>
-  </section>
-  <section class="card hidden" id="historyCard">
-    <span class="badge">Class history</span>
-    <h2 style="margin-top:10px">Past classes</h2>
-    <p class="sub">Saved on this device: date, student, attendance and progress note for every class you finish.</p>
-    <div id="historyList"></div>
-    <button class="btn btn-gold" id="saveHistory">Finish class &amp; save to history</button>
-  </section>
+      <label>Progress note</label>
+      <textarea id="progressNote" rows="2"></textarea>
+      <label>Homework note</label>
+      <textarea id="homeworkNote" rows="2"></textarea>
+      <a class="btn btn-wa" id="sendHomework" target="_blank" rel="noopener" style="margin-top:12px">Send homework on WhatsApp</a>
+      <button class="btn btn-gold" id="finishClass" style="margin-top:10px">Finish class &amp; save</button>
+    </section>
+    <button class="btn btn-ghost hidden" id="exitClass">← Back</button>
+  </div>
 </div>
-
-<div class="wrap" style="padding-top:0"><section class="card" id="helpCard">
-  <span class="badge">Help</span><h2 style="margin-top:10px">How this classroom works</h2>
-  <p class="sub">1. Teacher signs in and adds students under My Students — each student gets a private class link.<br>
-  2. Save your WhatsApp, Google Meet and Zoom (optional) call links once; the student sees a clear join button for each and joins with one tap, no app needed for the lesson page.<br>
-  3. Teach from the full Quran library (all 114 surahs) with word highlighting and recitation audio in different voices, or from the Noorani Qaida lessons.<br>
-  4. Use the whiteboard to explain, then save attendance, progress and homework notes in Past Classes.</p>
-</section></div>
-<footer>
-  Noor Ul Huda Online Quran Academy · 1-on-1 classes · male &amp; female teachers · free trial<br>
-  Full Quran library and recitation audio load from free public sources (AlQuran Cloud / Islamic Network CDN); if offline, 6 built-in surahs still work. Highlighting and whiteboard work on each device; teacher and student tabs on the same device stay in sync.
-  Live cross-device sync, class monitoring and recording arrive in Phase 2.
-</footer>
-
+<footer>Noor Ul Huda Online Quran Academy · Academy System</footer>
 <script>
-/* Noor Ul Huda Classroom — Phase 1 (client-side)
-   Transport is abstracted in `transport` below: BroadcastChannel syncs tabs on the
-   same device today; a WebSocket/MQTT transport can replace it in Phase 2 for
-   live cross-device sync without changing the UI code. */
 const SURAHS=[
 {name:"Al-Fatiha",arabic:"الفاتحة",verses:[
 ["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Bismillaahir Rahmaanir Raheem","In the name of Allah, the Most Gracious, the Most Merciful."],
@@ -360,263 +262,466 @@ const SURAHS=[
 ["ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ","Allazee yuwaswisu fee sudoorin-naas","Who whispers into the chests of mankind."],
 ["مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ","Minal-jinnati wan-naas","From among jinn and mankind."]]}];
 const LETTERS=[["ا","Alif"],["ب","Baa"],["ت","Taa"],["ث","Thaa"],["ج","Jeem"],["ح","Haa"],["خ","Khaa"],["د","Daal"],["ذ","Zaal"],["ر","Raa"],["ز","Zaa"],["س","Seen"],["ش","Sheen"],["ص","Saad"],["ض","Daad"],["ط","Taa"],["ظ","Zaa"],["ع","Ayn"],["غ","Ghayn"],["ف","Faa"],["ق","Qaaf"],["ك","Kaaf"],["ل","Laam"],["م","Meem"],["ن","Noon"],["و","Waaw"],["ه","Haa"],["ي","Yaa"]];
-const $=id=>document.getElementById(id);
-const params=new URLSearchParams(location.search);
-const role=params.get('role')==='student'?'student':'teacher';
-const room=params.get('room')||'';
-let state={surahNum:1,verse:0,word:-1,tab:'quran',letter:-1,view:'word',trans:true,font:40};
 const SURAH_NAMES=["Al-Fatiha","Al-Baqarah","Aal-e-Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Ash-Shu'ara","An-Naml","Al-Qasas","Al-Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-Adiyat","Al-Qari'ah","At-Takathur","Al-Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma'un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"];
-const BUILTIN={1:0,108:1,103:2,112:3,113:4,114:5},FIRST={1:1,108:6205,103:6177,112:6222,113:6226,114:6231};
-let CUR={...SURAHS[0],first:1};const surahCache={};
-async function loadSurah(num){
- stopAudio();state.surahNum=num;state.verse=0;state.word=-1;
- if(BUILTIN[num]!==undefined){CUR={...SURAHS[BUILTIN[num]],first:FIRST[num]};render();publish();return;}
- if(surahCache[num]){CUR=surahCache[num];render();publish();return;}
- $('audioStatus').textContent='Loading Surah '+SURAH_NAMES[num-1]+'…';
- try{
-  const [ar,en]=await Promise.all([
-   fetch('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani').then(r=>r.json()),
-   fetch('https://api.alquran.cloud/v1/surah/'+num+'/en.asad').then(r=>r.json())]);
-  const B='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ';
-  const verses=ar.data.ayahs.map((a,i)=>{let t=a.text;if(i===0&&num!==1&&num!==9&&t.startsWith(B))t=t.slice(B.length);
-   return [t,'',(en.data.ayahs[i]||{}).text||''];});
-  CUR={name:SURAH_NAMES[num-1],arabic:ar.data.name,verses,first:ar.data.ayahs[0].number};
-  surahCache[num]=CUR;$('audioStatus').textContent='';
- }catch(e){$('audioStatus').textContent='⚠️ Could not load this surah (internet needed). The 6 built-in surahs work offline.';state.surahNum=1;CUR={...SURAHS[0],first:1};}
- render();publish();
-}
-/* Recitation audio — free Islamic Network CDN, verse by verse */
-let audioEl=null,playingSurah=false;
-function ayahAudioUrl(){return 'https://cdn.islamic.network/quran/audio/128/'+$('reciterSelect').value+'/'+(CUR.first+state.verse)+'.mp3';}
-function playCurrent(next){
- stopAudio(true);audioEl=new Audio(ayahAudioUrl());
- $('audioStatus').textContent='🔊 Playing verse '+(state.verse+1)+' — '+$('reciterSelect').selectedOptions[0].textContent.replace('🎙️ ','');
- audioEl.onerror=()=>{$('audioStatus').textContent='⚠️ Audio could not load. Check internet and try again.';playingSurah=false;};
- audioEl.onended=()=>{if(playingSurah&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;render();publish();playCurrent(true);}
-  else{playingSurah=false;$('audioStatus').textContent='';}};
- audioEl.play().catch(()=>{$('audioStatus').textContent='⚠️ Audio could not play. Tap Play again.';});
-}
-function stopAudio(keep){if(audioEl){audioEl.pause();audioEl=null;}if(!keep){playingSurah=false;const el=$('audioStatus');if(el)el.textContent='';}}
-const transport={ch:null,
- init(r){try{if(r&&'BroadcastChannel'in window){this.ch=new BroadcastChannel('nuh-class-'+r);this.ch.onmessage=e=>{if(e.data&&e.data.type==='state'){state={...state,...e.data.state};render();}if(e.data&&e.data.type==='board'){drawBoardImage(e.data.img);}}}}catch(e){}},
- send(m){try{this.ch&&this.ch.postMessage(m);}catch(e){}}};
-function publish(){transport.send({type:'state',state});}
-function words(){return CUR.verses[state.verse][0].split(/\s+/);}
-function render(){
- const s=CUR,v=s.verses[state.verse];
- $('surahSelect').value=state.surahNum;
- $('surahName').textContent='Surah '+s.name+' · '+s.arabic;
- $('verseNo').textContent='Verse '+(state.verse+1)+' of '+s.verses.length;
- const at=$('arabicText');at.style.fontSize=state.font+'px';
- if(state.view==='word'){at.innerHTML=words().map((w,i)=>'<span class="word'+(i===state.word?' hl':'')+'" data-i="'+i+'">'+w+'</span>').join(' ');
-  at.querySelectorAll('.word').forEach(el=>el.onclick=()=>{state.word=+el.dataset.i;render();publish();});}
- else{at.innerHTML='<span class="word'+(state.word>=0?' hl':'')+'">'+v[0]+'</span>';}
- $('translit').textContent=state.trans?v[1]:'';
- $('translation').textContent=state.trans?v[2]:'';
- $('viewWord').classList.toggle('active',state.view==='word');
- $('viewVerse').classList.toggle('active',state.view==='verse');
- $('toggleTrans').classList.toggle('active',state.trans);
- ['Quran','Qaida','Board'].forEach(t=>{const on=state.tab===t.toLowerCase();
-  $('tab'+t).classList.toggle('active',on);$('pane'+t).classList.toggle('hidden',!on);});
- document.querySelectorAll('.letter').forEach((el,i)=>el.classList.toggle('hl',i===state.letter));
- if(state.tab==='board')sizeBoard();
-}
-SURAH_NAMES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+'. Surah '+n;$('surahSelect').appendChild(o);});
-$('surahSelect').onchange=e=>loadSurah(+e.target.value);
-$('playVerse').onclick=()=>{playingSurah=false;playCurrent();};
-$('playSurah').onclick=()=>{playingSurah=true;playCurrent();};
-$('stopAudio').onclick=()=>stopAudio();
-document.querySelectorAll('.dash button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;
- if(g==='quran'||g==='qaida'||g==='board'){state.tab=g;render();publish();$('lessonCard').scrollIntoView({behavior:'smooth'});}
- else if(g==='students'){($('myStudentsCard').classList.contains('hidden')?$('signinCard'):$('myStudentsCard')).scrollIntoView({behavior:'smooth'});}
- else if(g==='history'){$('historyCard').scrollIntoView({behavior:'smooth'});}
- else if(g==='help'){$('helpCard').scrollIntoView({behavior:'smooth'});}});
-$('viewWord').onclick=()=>{state.view='word';render();publish();};
-$('viewVerse').onclick=()=>{state.view='verse';render();publish();};
-$('toggleTrans').onclick=()=>{state.trans=!state.trans;render();publish();};
-$('fontUp').onclick=()=>{state.font=Math.min(72,state.font+4);render();};
-$('fontDown').onclick=()=>{state.font=Math.max(24,state.font-4);render();};
-$('nextWord').onclick=()=>{if(state.word<words().length-1)state.word++;else if(state.verse<CUR.verses.length-1){state.verse++;state.word=0;}render();publish();};
-$('prevWord').onclick=()=>{if(state.word>0)state.word--;else if(state.verse>0){state.verse--;state.word=words().length-1;}render();publish();};
-$('nextVerse').onclick=()=>{if(state.verse<CUR.verses.length-1){state.verse++;state.word=-1;}render();publish();};
-$('prevVerse').onclick=()=>{if(state.verse>0){state.verse--;state.word=-1;}render();publish();};
-['Quran','Qaida','Board'].forEach(t=>$('tab'+t).onclick=()=>{state.tab=t.toLowerCase();render();publish();});
-LETTERS.forEach(([g,n],i)=>{const d=document.createElement('div');d.className='letter';
- d.innerHTML='<div class="g">'+g+'</div><div class="n">'+n+'</div>';
- d.onclick=()=>{state.letter=i;render();publish();};$('letters').appendChild(d);});
 const QAIDA_LESSONS=[
  ["Lesson 2 · Harakat — short vowels (zabar, zer, pesh)","بَ","ba","بِ","bi","بُ","bu","تَ","ta","تِ","ti","تُ","tu","مَ","ma","مِ","mi","مُ","mu","سَ","sa","سِ","si","سُ","su"],
  ["Lesson 3 · Tanween — double vowels","بً","ban","بٍ","bin","بٌ","bun","مً","man","مٍ","min","مٌ","mun","كِتَابٌ","kitaabun","قَلَمٌ","qalamun"],
  ["Lesson 4 · Madd — long vowels","بَا","baa","بِي","bee","بُو","boo","مَا","maa","فِي","fee","نُوح","Nooh","قَالَ","qaala","يَقُولُ","yaqoolu"],
  ["Lesson 5 · Joined letters & first words","بِسْمِ","bismi","ٱللَّهِ","Allaahi","رَبِّ","Rabbi","نُور","noor","كِتَاب","kitaab","مَسْجِد","masjid","قُرْآن","Qur'aan","سَلَام","salaam"],
  ["Lesson 6 · Sukoon & shaddah","مِنْ","min","عَنْ","an","قُلْ","qul","رَبّ","Rabb","حَقّ","haqq","إِنَّ","inna","مُحَمَّد","Muhammad"]];
-QAIDA_LESSONS.forEach(L=>{const d=document.createElement('div');d.className='qaida-lesson';
- d.innerHTML='<h3>'+L[0]+'</h3><p class="sub">Tap any item to highlight it while reading.</p>';
- const g=document.createElement('div');g.className='letters';
- for(let i=1;i<L.length;i+=2){const c=document.createElement('div');c.className='letter';
-  c.innerHTML='<div class="g">'+L[i]+'</div><div class="n">'+L[i+1]+'</div>';
-  c.onclick=()=>{document.querySelectorAll('#qaidaLessons .letter').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');};
-  g.appendChild(c);}
- d.appendChild(g);$('qaidaLessons').appendChild(d);});
-/* Whiteboard */
-const board=$('board'),bctx=board.getContext('2d');let drawing=false,last=null,colour='#064E3B',erasing=false,boardSized=false;
-function sizeBoard(){if(boardSized)return;const r=board.getBoundingClientRect();if(r.width<10)return;
- board.width=r.width*2;board.height=r.height*2;bctx.scale(2,2);bctx.lineCap='round';bctx.lineJoin='round';boardSized=true;}
-['#064E3B','#b89728','#c0392b','#2456a6','#222222'].forEach((c,i)=>{const s=document.createElement('button');
- s.className='sw'+(i===0?' active':'');s.style.background=c;s.setAttribute('aria-label','Pen colour');
- s.onclick=()=>{colour=c;erasing=false;document.querySelectorAll('.sw').forEach(x=>x.classList.remove('active'));s.classList.add('active');};
- $('swatches').appendChild(s);});
-function pos(e){const r=board.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
-board.addEventListener('pointerdown',e=>{sizeBoard();drawing=true;last=pos(e);board.setPointerCapture(e.pointerId);});
-board.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);
- bctx.strokeStyle=erasing?'#ffffff':colour;bctx.lineWidth=erasing?26:4;
- bctx.beginPath();bctx.moveTo(last.x,last.y);bctx.lineTo(p.x,p.y);bctx.stroke();last=p;});
-board.addEventListener('pointerup',()=>{drawing=false;transport.send({type:'board',img:board.toDataURL()});});
-function drawBoardImage(src){sizeBoard();const img=new Image();img.onload=()=>{const r=board.getBoundingClientRect();
- bctx.clearRect(0,0,r.width,r.height);bctx.drawImage(img,0,0,r.width,r.height);};img.src=src;}
-$('eraserBtn').onclick=()=>{erasing=true;};
-$('clearBoard').onclick=()=>{sizeBoard();const r=board.getBoundingClientRect();
- bctx.clearRect(0,0,r.width,r.height);transport.send({type:'board',img:board.toDataURL()});};
-/* Roles, call link, student link */
-const PLATFORMS=[
- {key:'wa',label:'Join WhatsApp call',icon:'💬',cls:'btn-wa',field:'waLink',name:'WhatsApp'},
- {key:'meet',label:'Join Google Meet class',icon:'🎥',cls:'btn-meet',field:'meetLink',name:'Google Meet'},
- {key:'zoom',label:'Join Zoom class',icon:'🎥',cls:'btn-zoom',field:'zoomLink',name:'Zoom'}];
-function normUrl(u){u=(u||'').trim();if(!u)return'';
- if(/^\+?[\d\s-]{7,}$/.test(u))return'https://wa.me/'+u.replace(/\D/g,'');
- if(!/^https?:\/\//i.test(u))u='https://'+u;return u;}
-function callLinksFromForm(){return{wa:normUrl($('waLink').value),meet:normUrl($('meetLink').value),zoom:normUrl($('zoomLink').value)};}
-function setCall(links,title){if(title)$('callTitle').textContent=title;
- const box=$('joinBtns');box.innerHTML='';let n=0;
- PLATFORMS.forEach(pl=>{const u=links&&links[pl.key];
-  if(u){n++;const a=document.createElement('a');a.className='btn big '+pl.cls;a.href=u;
-   a.target='_blank';a.rel='noopener';
-   a.innerHTML='<span class="plat">'+pl.icon+'</span> '+pl.label+' →';box.appendChild(a);}
-  else if(role!=='student'){const b=document.createElement('button');
-   b.className='btn big btn-addlink';b.type='button';
-   b.innerHTML='<span class="plat">'+pl.icon+'</span> Add your '+pl.name+' link';
-   b.onclick=()=>{const f=$(pl.field);f.scrollIntoView({behavior:'smooth',block:'center'});
-    setTimeout(()=>f.focus(),350);};box.appendChild(b);}});
- $('noCall').textContent=(role==='student'&&!n)?'Your teacher will share the call link with this page.':'';}
-function refreshQuickJoin(){if(role!=='student')setCall(callLinksFromForm());}
-if(role==='student'){
- $('teacherSetup').classList.add('hidden');$('teacherHint').textContent='Follow the golden highlighted word as your teacher reads.';
- $('roleBadge').textContent='Student';
- const legacy=params.get('call')||'';
- setCall({wa:params.get('wa')||(legacy.includes('wa.me')?legacy:''),
-  meet:params.get('meet')||(legacy.includes('meet.google')?legacy:''),
-  zoom:params.get('zoom')||(legacy.includes('zoom')?legacy:'')},
-  params.get('title')||'Your class');
- transport.init(room);
-}else{
- $('roleBadge').textContent='Teacher';
- setCall({},'Your class');
- $('createClass').onclick=()=>{
-  const title=$('classTitle').value.trim()||'Quran class';
-  const links=callLinksFromForm();
-  const code=Math.random().toString(36).slice(2,8).toUpperCase();
-  const u=new URL(location.href);u.search='';
-  u.searchParams.set('role','student');u.searchParams.set('room',code);
-  u.searchParams.set('title',title);PLATFORMS.forEach(pl=>{if(links[pl.key])u.searchParams.set(pl.key,links[pl.key]);});
-  $('studentUrl').textContent=u.toString();
-  $('waShare').href='https://wa.me/?text='+encodeURIComponent('Assalamu alaikum! Your Noor Ul Huda class link: '+u.toString());
-  $('linkBox').style.display='block';
-  setCall(links,title);transport.init(code);publish();
- };
- $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('studentUrl').textContent);
-  $('copyLink').textContent='Copied ✓';setTimeout(()=>$('copyLink').textContent='Copy link',2000);}catch(e){}};
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let SYS=store.get('nuh_system_v1',{ownerPin:'',teachers:[],students:[],history:[]});
+let TDEV=store.get('nuh_teacher_v1',{name:'',pin:'',students:[],history:[]});
+let LINKS=store.get('nuh_links',{wa:'',meet:'',zoom:''});
+const saveSys=()=>store.set('nuh_system_v1',SYS);
+const saveT=()=>store.set('nuh_teacher_v1',TDEV);
+const saveLinks=()=>store.set('nuh_links',LINKS);
+let ME={role:'',name:''};           // owner | teacher | student
+let CUR_STUDENT=null;               // {name, code}
+let entryRole='';
+
+/* ---------- entry ---------- */
+function showEntry(role){
+  entryRole=role;$('entryForm').classList.remove('hidden');$('entryMsg').textContent='';
+  $('entryNameLabel').textContent=role==='owner'?'Owner name':role==='teacher'?'Teacher name':'Student name';
+  $('entryPinWrap').classList.toggle('hidden',role==='student');
+  $('entryCodeWrap').classList.toggle('hidden',role!=='student');
+  $('entryBtn').textContent='Enter';
+}
+$('roleOwner').onclick=()=>showEntry('owner');
+$('roleTeacher').onclick=()=>showEntry('teacher');
+$('roleStudent').onclick=()=>showEntry('student');
+$('entryBtn').onclick=()=>{
+  const name=$('entryName').value.trim(),pin=$('entryPin').value.trim();
+  if(entryRole==='owner'){
+    if(!/^\d{4}$/.test(pin))return $('entryMsg').textContent='PIN must be 4 digits.';
+    if(!SYS.ownerPin){SYS.ownerPin=pin;saveSys();}
+    else if(pin!==SYS.ownerPin)return $('entryMsg').textContent='Wrong PIN.';
+    ME={role:'owner',name:name||'Owner'};openApp();
+  }else if(entryRole==='teacher'){
+    if(!name)return $('entryMsg').textContent='Write your name.';
+    if(!/^\d{4}$/.test(pin))return $('entryMsg').textContent='PIN must be 4 digits.';
+    if(TDEV.name&&TDEV.name.toLowerCase()===name.toLowerCase()&&TDEV.pin&&pin!==TDEV.pin)
+      return $('entryMsg').textContent='Wrong PIN.';
+    if(!TDEV.name||TDEV.name.toLowerCase()!==name.toLowerCase()){TDEV={name,pin,students:TDEV.students||[],history:TDEV.history||[]};}
+    TDEV.pin=pin;saveT();ME={role:'teacher',name};openApp();
+  }else{
+    const c=$('entryCode').value.trim();
+    if(!c)return $('entryMsg').textContent='Write the class code.';
+    startClass({name:name||'Student',code:c},'student');
+  }
+};
+/* teacher invite link from owner */
+if(params.get('invite')){
+  try{
+    const inv=JSON.parse(decodeURIComponent(escape(atob(params.get('invite')))));
+    TDEV={name:inv.t,pin:TDEV.pin||'',students:inv.s.map(s=>({name:s.n,code:s.c})),history:TDEV.history||[]};
+    if(inv.l){LINKS=Object.assign(LINKS,inv.l);saveLinks();}
+    saveT();ME={role:'teacher',name:inv.t};
+    history.replaceState(null,'',location.pathname);
+    setTimeout(openApp,0);
+  }catch(e){}
+}
+/* student direct link */
+if(params.get('role')==='student'&&params.get('room')){
+  LINKS={wa:params.get('wa')||'',meet:params.get('meet')||'',zoom:params.get('zoom')||''};
+  setTimeout(()=>startClass({name:params.get('student')||'Student',code:params.get('room')},'student'),0);
 }
 
-/* Access model (Phase 1 interface + local data model; Phase 2 enforces
-   accounts server-side against the NOOR AI OS register):
-   owner > teacher (own students only) > student (own class link only). */
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
- set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let teacher=store.get('nuh-teacher',null);
-function students(){return store.get('nuh-students-'+(teacher?teacher.name:''),[]);}
-function saveStudents(a){store.set('nuh-students-'+teacher.name,a);}
-function renderStudents(){
- const list=$('studentList');const a=students();
- list.innerHTML=a.length?'':'<div class="empty">🌙 No students yet.<br>Add your first student below to begin.</div>';
- a.forEach((st,i)=>{const d=document.createElement('div');d.className='student-row';
-  d.innerHTML='<div class="avatar">'+st.name.trim()[0].toUpperCase()+'</div><div class="meta"><b>'+st.name+'</b><span>Class code '+st.code+' · assigned to '+teacher.name+'</span></div>';
-  const b=document.createElement('button');b.className='btn btn-gold';b.style.width='auto';b.textContent='Start class';
-  b.onclick=()=>{$('classTitle').value='Quran class — '+st.name;$('teacherSetup').scrollIntoView({behavior:'smooth'});
-   $('classTitle').dataset.code=st.code;$('classTitle').dataset.student=st.name;};
-  const eb=document.createElement('button');eb.className='iconbtn';eb.textContent='✏️';eb.title='Edit student';
-  eb.onclick=()=>{const n=prompt('Student name',st.name);if(n&&n.trim()){const a2=students();a2[i].name=n.trim();saveStudents(a2);renderStudents();}};
-  const db=document.createElement('button');db.className='iconbtn';db.textContent='🗑️';db.title='Delete student';
-  db.onclick=()=>{if(confirm('Remove '+st.name+' from your students?')){const a2=students();a2.splice(i,1);saveStudents(a2);renderStudents();}};
-  d.appendChild(eb);d.appendChild(db);d.appendChild(b);list.appendChild(d);});
+/* ---------- app shell ---------- */
+let panel='';
+function openApp(){
+  $('entryView').classList.add('hidden');$('classView').classList.add('hidden');$('appView').classList.remove('hidden');
+  const items=ME.role==='owner'
+    ?[['dashboard','🏠 Dashboard'],['teachers','🧑‍🏫 Teachers'],['students','🎒 Students'],['classroom','📖 Classroom'],['past','🗂 Past Classes']]
+    :[['mystudents','🎒 My Students'],['classroom','📖 Classroom'],['past','🗂 Past Classes']];
+  $('menu').innerHTML=items.map(([k,l])=>`<button data-panel="${k}">${l}</button>`).join('')
+    +'<button id="signOutBtn">Sign out</button>';
+  document.querySelectorAll('#menu [data-panel]').forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));
+  $('signOutBtn').onclick=()=>location.href=location.pathname;
+  showPanel(items[0][0]);
 }
-function showTeacher(){if(!teacher)return;
- $('signinCard').classList.add('hidden');$('myStudentsCard').classList.remove('hidden');
- $('recordCard').classList.remove('hidden');$('historyCard').classList.remove('hidden');renderHistory();
- $('teacherBadge').textContent='Teacher · '+teacher.name;renderStudents();}
-$('signinBtn').onclick=()=>{const n=$('teacherName').value.trim(),pin=$('teacherPin').value.trim();
- if(!n||pin.length<4){alert('Please enter your name and a 4-digit PIN.');return;}
- teacher={name:n};store.set('nuh-teacher',teacher);showTeacher();};
-$('addStudent').onclick=()=>{const n=$('newStudent').value.trim();if(!n)return;
- const a=students();a.push({name:n,code:Math.random().toString(36).slice(2,8).toUpperCase()});
- saveStudents(a);$('newStudent').value='';renderStudents();};
-if(role==='student'){$('signinCard').classList.add('hidden');}
-else showTeacher();
-/* Per-student class link: reuse the student's unique code */
-const origCreate=$('createClass').onclick;
-$('createClass').onclick=()=>{origCreate();
- const code=$('classTitle').dataset.code;
- if(code){const u=new URL($('studentUrl').textContent);u.searchParams.set('room',code);
-  u.searchParams.set('student',$('classTitle').dataset.student||'');
-  $('studentUrl').textContent=u.toString();
-  $('waShare').href='https://wa.me/?text='+encodeURIComponent('Assalamu alaikum! Your Noor Ul Huda class link: '+u.toString());
-  transport.init(code);publish();}};
-/* Timer, attendance, homework */
-let tSec=0,tInt=null;
-function fmtT(){const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');
- $('timer').textContent=m+':'+s;}
-$('timerBtn').onclick=()=>{if(tInt){clearInterval(tInt);tInt=null;$('timerBtn').textContent='Start timer';}
- else{tInt=setInterval(()=>{tSec++;fmtT();},1000);$('timerBtn').textContent='Pause timer';}};
-$('timerReset').onclick=()=>{tSec=0;fmtT();};
-let attendance='';
-document.querySelectorAll('#attRow .chip').forEach(c=>c.onclick=()=>{
- document.querySelectorAll('#attRow .chip').forEach(x=>x.classList.remove('active'));
- c.classList.add('active');attendance=c.dataset.att;updateHomework();});
-function updateHomework(){const st=$('classTitle').dataset.student||'your child';
- const msg='Assalamu alaikum! Noor Ul Huda class update for '+st+': '+
-  (attendance?'Attendance: '+attendance+'. ':'')+
-  ($('progressNote').value.trim()?'Progress: '+$('progressNote').value.trim()+'. ':'')+
-  ($('homeworkNote').value.trim()?'Homework: '+$('homeworkNote').value.trim():'');
- $('sendHomework').href='https://wa.me/?text='+encodeURIComponent(msg);}
+function showPanel(k){
+  panel=k;
+  document.querySelectorAll('#menu [data-panel]').forEach(b=>b.classList.toggle('active',b.dataset.panel===k));
+  ({dashboard:renderDashboard,teachers:renderTeachers,students:renderStudents,
+    mystudents:renderMyStudents,classroom:renderClassroomMenu,past:renderPast}[k]||renderDashboard)();
+}
+const teacherName=id=>(SYS.teachers.find(t=>t.id===id)||{}).name||'—';
+const studentsOf=tid=>SYS.students.filter(s=>s.teacherId===tid);
+
+function renderDashboard(){
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Owner</span><h2 style="margin-top:8px">Assalamu alaikum, ${esc(ME.name)}</h2>
+    <div class="stats">
+      <div class="stat"><b>${SYS.teachers.length}</b><span>Teachers</span></div>
+      <div class="stat"><b>${SYS.students.length}</b><span>Students</span></div>
+      <div class="stat"><b>${SYS.history.length}</b><span>Classes done</span></div>
+    </div></section>
+  <section class="card"><span class="badge">Who teaches whom</span>
+    ${SYS.teachers.length?SYS.teachers.map(t=>`
+      <div class="item"><div class="grow"><b>🧑‍🏫 ${esc(t.name)}</b>
+      <small>${studentsOf(t.id).length?studentsOf(t.id).map(s=>esc(s.name)).join(' · '):'No students yet'}</small></div>
+      <span class="badge">${studentsOf(t.id).length} students</span></div>`).join('')
+      :'<div class="empty">No teachers yet</div>'}
+    ${SYS.students.filter(s=>!s.teacherId).length?`<div class="item"><div class="grow"><b>⚠ Not assigned</b>
+      <small>${SYS.students.filter(s=>!s.teacherId).map(s=>esc(s.name)).join(' · ')}</small></div></div>`:''}
+  </section>
+  <section class="card"><span class="badge">Backup</span>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-ghost" id="exportBtn">Export data</button>
+      <button class="btn btn-ghost" id="importBtn">Import data</button></div>
+    <textarea id="backupBox" rows="3" placeholder="Backup code" style="margin-top:10px"></textarea>
+  </section>`;
+  $('exportBtn').onclick=()=>{$('backupBox').value=btoa(unescape(encodeURIComponent(JSON.stringify(SYS))));$('backupBox').select();};
+  $('importBtn').onclick=()=>{try{SYS=JSON.parse(decodeURIComponent(escape(atob($('backupBox').value.trim()))));saveSys();showPanel('dashboard');}catch(e){alert('Wrong backup code');}};
+}
+
+function renderTeachers(){
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Teachers</span>
+    <label>Teacher name</label>
+    <div class="row"><input id="newTeacher" placeholder="e.g. Ustadha Maryam" style="flex:2">
+    <button class="btn btn-green" id="addTeacher" style="flex:1;width:auto">Add teacher</button></div>
+    <div id="teacherList">${SYS.teachers.length?SYS.teachers.map(t=>`
+      <div class="item"><div class="grow"><b>🧑‍🏫 ${esc(t.name)}</b>
+      <small>${studentsOf(t.id).length} student(s): ${studentsOf(t.id).map(s=>esc(s.name)).join(', ')||'—'}</small></div>
+      <button class="btn btn-gold btn-sm" data-invite="${t.id}">Teacher link</button>
+      <button class="iconbtn" data-del-teacher="${t.id}">🗑</button></div>`).join('')
+      :'<div class="empty">No teachers yet</div>'}</div>
+    <div id="inviteBox"></div>
+  </section>`;
+  $('addTeacher').onclick=()=>{const n=$('newTeacher').value.trim();if(!n)return;
+    SYS.teachers.push({id:uid(),name:n});saveSys();renderTeachers();};
+  document.querySelectorAll('[data-del-teacher]').forEach(b=>b.onclick=()=>{
+    if(!confirm('Remove this teacher? Their students become unassigned.'))return;
+    SYS.students.forEach(s=>{if(s.teacherId===b.dataset.delTeacher)s.teacherId='';});
+    SYS.teachers=SYS.teachers.filter(t=>t.id!==b.dataset.delTeacher);saveSys();renderTeachers();});
+  document.querySelectorAll('[data-invite]').forEach(b=>b.onclick=()=>{
+    const t=SYS.teachers.find(x=>x.id===b.dataset.invite);
+    const inv={t:t.name,s:studentsOf(t.id).map(s=>({n:s.name,c:s.code})),l:LINKS};
+    const url=location.origin+location.pathname+'?invite='+btoa(unescape(encodeURIComponent(JSON.stringify(inv))));
+    $('inviteBox').innerHTML=`<div class="linkbox"><b style="color:var(--emerald)">${esc(t.name)} — teacher link</b>
+      <div class="url">${esc(url)}</div>
+      <div class="row"><button class="btn btn-ghost" id="copyInvite">Copy link</button>
+      <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Assalamu alaikum '+t.name+', your Noor Ul Huda teacher link: '+url)}">Share on WhatsApp</a></div></div>`;
+    $('copyInvite').onclick=()=>navigator.clipboard.writeText(url);
+  });
+}
+
+function renderStudents(){
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Students</span>
+    <label>Student name</label><input id="newStudentName" placeholder="e.g. Ahmed">
+    <label>Teacher</label>
+    <select id="newStudentTeacher"><option value="">— Select teacher —</option>
+      ${SYS.teachers.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select>
+    <button class="btn btn-green" id="addStudentBtn" style="margin-top:14px">Add student</button>
+    <div>${SYS.students.length?SYS.students.map(s=>`
+      <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b>
+      <small>Teacher: ${esc(teacherName(s.teacherId))}</small></div>
+      <select data-assign="${s.id}" style="width:auto;padding:9px">
+        <option value="">— No teacher —</option>
+        ${SYS.teachers.map(t=>`<option value="${t.id}" ${t.id===s.teacherId?'selected':''}>${esc(t.name)}</option>`).join('')}
+      </select>
+      <button class="btn btn-gold btn-sm" data-start="${s.id}">Start class</button>
+      <button class="iconbtn" data-del-student="${s.id}">🗑</button></div>`).join('')
+      :'<div class="empty">No students yet</div>'}</div>
+  </section>`;
+  $('addStudentBtn').onclick=()=>{const n=$('newStudentName').value.trim();if(!n)return;
+    SYS.students.push({id:uid(),name:n,teacherId:$('newStudentTeacher').value,code:code()});saveSys();renderStudents();};
+  document.querySelectorAll('[data-assign]').forEach(sel=>sel.onchange=()=>{
+    const s=SYS.students.find(x=>x.id===sel.dataset.assign);s.teacherId=sel.value;saveSys();renderStudents();});
+  document.querySelectorAll('[data-del-student]').forEach(b=>b.onclick=()=>{
+    if(!confirm('Remove this student?'))return;
+    SYS.students=SYS.students.filter(s=>s.id!==b.dataset.delStudent);saveSys();renderStudents();});
+  document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{
+    const s=SYS.students.find(x=>x.id===b.dataset.start);startClass({name:s.name,code:s.code},'teacher');});
+}
+
+function renderMyStudents(){
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Teacher</span>
+    <h2 style="margin-top:8px">${esc(ME.name)}</h2>
+    ${TDEV.students.length?TDEV.students.map((s,i)=>`
+      <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b></div>
+      <button class="btn btn-gold btn-sm" data-tstart="${i}">Start class</button></div>`).join('')
+      :'<div class="empty">No students assigned yet</div>'}
+  </section>`;
+  document.querySelectorAll('[data-tstart]').forEach(b=>b.onclick=()=>{
+    const s=TDEV.students[+b.dataset.tstart];startClass({name:s.name,code:s.code},'teacher');});
+}
+
+function renderClassroomMenu(){
+  const list=ME.role==='owner'?SYS.students.map(s=>({name:s.name,code:s.code,sub:teacherName(s.teacherId)}))
+                             :TDEV.students.map(s=>({name:s.name,code:s.code,sub:''}));
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Classroom</span>
+    ${list.length?list.map((s,i)=>`
+      <div class="item"><div class="grow"><b>🎒 ${esc(s.name)}</b>${s.sub?`<small>Teacher: ${esc(s.sub)}</small>`:''}</div>
+      <button class="btn btn-gold btn-sm" data-cstart="${i}">Start class</button></div>`).join('')
+      :'<div class="empty">No students yet</div>'}
+  </section>`;
+  document.querySelectorAll('[data-cstart]').forEach(b=>b.onclick=()=>{
+    const s=list[+b.dataset.cstart];startClass({name:s.name,code:s.code},'teacher');});
+}
+
+function renderPast(){
+  const hist=ME.role==='owner'?SYS.history:TDEV.history;
+  $('panels').innerHTML=`
+  <section class="card"><span class="badge">Past Classes</span>
+    ${hist.length?[...hist].reverse().map(h=>`
+      <div class="item"><div class="grow"><b>🎒 ${esc(h.student)}</b>
+      <small>${esc(h.date)} · Teacher: ${esc(h.teacher||'—')} · ${esc(h.attendance||'')}</small>
+      ${h.note?`<small>${esc(h.note)}</small>`:''}</div></div>`).join('')
+      :'<div class="empty">No classes recorded yet</div>'}
+  </section>`;
+}
+
+/* ---------- classroom + live sync ---------- */
+let MODE='teacher';                 // teacher | student
+let state={tab:'quran',surah:1,verse:0,word:-1,view:'word',trans:true,font:40,qaida:-1};
+let CUR=null;                       // {name,arabic,verses:[[ar,tr,en]],first}
+const BUILTIN={1:0,108:1,103:2,112:3,113:4,114:5};
+const FIRST_AYAH={1:1,108:6205,103:6177,112:6222,113:6226,114:6231};
+let mqttClient=null,roomTopic='',pubTimer=null;
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+function setSync(txt,live){const p=$('syncPill');p.classList.remove('hidden');p.textContent='● '+txt;p.classList.toggle('live',!!live);}
+function connectSync(room){
+  roomTopic='nuh/class/'+room;
+  let bi=0;
+  const attempt=()=>{
+    if(typeof mqtt==='undefined'){setSync('Offline');return;}
+    setSync('Connecting…');
+    const c=mqtt.connect(BROKERS[bi%BROKERS.length],{connectTimeout:7000,reconnectPeriod:4000,clean:true});
+    mqttClient=c;
+    let opened=false;
+    c.on('connect',()=>{opened=true;setSync('Live',true);
+      c.subscribe(roomTopic+'/state');c.subscribe(roomTopic+'/board');
+      if(MODE==='teacher')publishState();});
+    c.on('message',(t,m)=>{
+      if(MODE!=='student')return;
+      try{const d=JSON.parse(m.toString());
+        if(t.endsWith('/state'))applyRemoteState(d);
+        if(t.endsWith('/board'))applyRemoteBoard(d);
+      }catch(e){}
+    });
+    c.on('close',()=>{if(!opened&&bi<5){bi++;try{c.end(true)}catch(e){}attempt();}else setSync('Connecting…');});
+    c.on('error',()=>{if(!opened){try{c.end(true)}catch(e){}}});
+  };
+  attempt();
+}
+function publishState(){
+  if(MODE!=='teacher'||!mqttClient||!mqttClient.connected)return;
+  const payload=Object.assign({},state,{title:$('classTitle').textContent,links:LINKS,student:CUR_STUDENT?CUR_STUDENT.name:''});
+  mqttClient.publish(roomTopic+'/state',JSON.stringify(payload),{retain:true,qos:0});
+}
+function queuePublish(){clearTimeout(pubTimer);pubTimer=setTimeout(publishState,120);}
+function publishBoard(msg){
+  if(MODE!=='teacher'||!mqttClient||!mqttClient.connected)return;
+  mqttClient.publish(roomTopic+'/board',JSON.stringify(msg),{qos:0});
+}
+async function applyRemoteState(d){
+  if(d.links){LINKS=d.links;renderJoinButtons();}
+  if(d.title)$('classTitle').textContent=d.title;
+  const surahChanged=d.surah&&d.surah!==state.surah;
+  state=Object.assign(state,d);
+  switchTab(state.tab||'quran',true);
+  if(surahChanged||!CUR)await loadSurah(state.surah,true);
+  renderVerse();renderQaidaHighlight();
+}
+function applyRemoteBoard(d){
+  if(d.type==='clear'){bctx.clearRect(0,0,board.width,board.height);strokes=[];}
+  if(d.type==='stroke')drawStroke(d.pts,d.color,d.erase);
+  if(d.type==='full'){bctx.clearRect(0,0,board.width,board.height);(d.strokes||[]).forEach(s=>drawStroke(s.pts,s.color,s.erase));}
+}
+
+function startClass(student,mode){
+  CUR_STUDENT=student;MODE=mode;
+  $('entryView').classList.add('hidden');$('appView').classList.add('hidden');$('classView').classList.remove('hidden');
+  $('classBadge').textContent=mode==='teacher'?'Classroom · Teacher':'Classroom · Student';
+  $('classTitle').textContent=student.name+' — Quran class';
+  $('teacherClassTools').classList.toggle('hidden',mode!=='teacher');
+  $('recordCard').classList.toggle('hidden',mode!=='teacher');
+  $('exitClass').classList.toggle('hidden',mode==='student'&&!ME.role);
+  $('qNav').classList.toggle('hidden',mode==='student');
+  $('boardTools').classList.toggle('hidden',mode==='student');
+  $('waLink').value=LINKS.wa;$('meetLink').value=LINKS.meet;$('zoomLink').value=LINKS.zoom;
+  updateStudentLink();renderJoinButtons();
+  if(!CUR)loadSurah(1,true);
+  connectSync(student.code);
+  window.scrollTo({top:0});
+}
+$('exitClass').onclick=()=>{if(mqttClient)try{mqttClient.end(true)}catch(e){}
+  $('syncPill').classList.add('hidden');$('classView').classList.add('hidden');
+  if(ME.role)openApp();else $('entryView').classList.remove('hidden');};
+function normLink(v,kind){v=(v||'').trim();if(!v)return'';
+  if(kind==='wa'&&/^\+?[\d\s-]{7,}$/.test(v))return'https://wa.me/'+v.replace(/\D/g,'');
+  return /^https?:\/\//.test(v)?v:'https://'+v;}
+function updateStudentLink(){
+  if(!CUR_STUDENT)return;
+  const q=new URLSearchParams({role:'student',room:CUR_STUDENT.code,student:CUR_STUDENT.name});
+  if(LINKS.wa)q.set('wa',LINKS.wa);if(LINKS.meet)q.set('meet',LINKS.meet);if(LINKS.zoom)q.set('zoom',LINKS.zoom);
+  const url=location.origin+location.pathname+'?'+q;
+  $('studentUrl').textContent=url;
+  $('waShare').href='https://wa.me/?text='+encodeURIComponent('Assalamu alaikum, your Noor Ul Huda class link: '+url);
+}
+$('copyLink').onclick=()=>navigator.clipboard.writeText($('studentUrl').textContent);
+['wa','meet','zoom'].forEach(k=>{
+  $(k+'Link').addEventListener('input',e=>{LINKS[k]=normLink(e.target.value,k);saveLinks();updateStudentLink();renderJoinButtons();queuePublish();});
+});
+function renderJoinButtons(){
+  const b=[];
+  if(LINKS.wa)b.push(`<a class="btn btn-wa" target="_blank" rel="noopener" href="${esc(LINKS.wa)}">💬 Join WhatsApp call</a>`);
+  if(LINKS.meet)b.push(`<a class="btn btn-meet" target="_blank" rel="noopener" href="${esc(LINKS.meet)}">🎥 Join Google Meet class</a>`);
+  if(LINKS.zoom)b.push(`<a class="btn btn-zoom" target="_blank" rel="noopener" href="${esc(LINKS.zoom)}">🎥 Join Zoom class</a>`);
+  $('joinBtns').innerHTML=b.join('');
+}
+
+/* tabs */
+function switchTab(t,remote){
+  state.tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  $('paneQuran').classList.toggle('hidden',t!=='quran');
+  $('paneQaida').classList.toggle('hidden',t!=='qaida');
+  $('paneBoard').classList.toggle('hidden',t!=='board');
+  if(t==='board')sizeBoard();
+  if(!remote)queuePublish();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(MODE==='teacher')switchTab(b.dataset.tab);});
+
+/* Quran */
+SURAH_NAMES.forEach((n,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+'. Surah '+n;$('surahSelect').appendChild(o);});
+async function loadSurah(num,remote){
+  state.surah=num;state.verse=0;state.word=-1;$('surahSelect').value=num;
+  if(BUILTIN[num]!==undefined){const s=SURAHS[BUILTIN[num]];
+    CUR={name:s.name,arabic:s.arabic,verses:s.verses,first:FIRST_AYAH[num]};renderVerse();if(!remote)queuePublish();return;}
+  $('audioStatus').textContent='Loading Surah '+SURAH_NAMES[num-1]+'…';
+  try{
+    const [ar,en]=await Promise.all([
+      fetch('https://api.alquran.cloud/v1/surah/'+num+'/quran-uthmani').then(r=>r.json()),
+      fetch('https://api.alquran.cloud/v1/surah/'+num+'/en.asad').then(r=>r.json())]);
+    const verses=ar.data.ayahs.map((a,i)=>[a.text,'',en.data.ayahs[i]?en.data.ayahs[i].text:'']);
+    CUR={name:SURAH_NAMES[num-1],arabic:ar.data.name,verses,first:ar.data.ayahs[0].number};
+    $('audioStatus').textContent='';
+  }catch(e){$('audioStatus').textContent='Could not load this surah. Check internet.';return;}
+  renderVerse();if(!remote)queuePublish();
+}
+$('surahSelect').onchange=e=>{if(MODE==='teacher')loadSurah(+e.target.value);};
+function renderVerse(){
+  if(!CUR)return;
+  const v=CUR.verses[state.verse];if(!v)return;
+  $('surahName').textContent='Surah '+CUR.name+' · '+CUR.arabic;
+  $('verseNo').textContent='VERSE '+(state.verse+1)+' / '+CUR.verses.length;
+  const words=v[0].split(/\s+/);
+  $('arabicText').style.fontSize=state.font+'px';
+  $('arabicText').innerHTML=state.view==='word'
+    ?words.map((w,i)=>`<span class="w ${i===state.word?'hl':''}" data-w="${i}">${esc(w)}</span>`).join(' ')
+    :`<span class="w ${state.word>=0?'hl':''}">${esc(v[0])}</span>`;
+  document.querySelectorAll('#arabicText .w').forEach(el=>el.onclick=()=>{
+    if(MODE!=='teacher')return;state.word=+el.dataset.w;renderVerse();queuePublish();});
+  $('translit').textContent=v[1]||'';
+  $('translation').textContent=state.trans?(v[2]||''):'';
+  $('viewWord').classList.toggle('active',state.view==='word');
+  $('viewVerse').classList.toggle('active',state.view==='verse');
+  $('toggleTrans').classList.toggle('active',state.trans);
+}
+$('viewWord').onclick=()=>{state.view='word';renderVerse();queuePublish();};
+$('viewVerse').onclick=()=>{state.view='verse';renderVerse();queuePublish();};
+$('toggleTrans').onclick=()=>{state.trans=!state.trans;renderVerse();queuePublish();};
+$('fontUp').onclick=()=>{state.font=Math.min(64,state.font+4);renderVerse();queuePublish();};
+$('fontDown').onclick=()=>{state.font=Math.max(26,state.font-4);renderVerse();queuePublish();};
+$('nextWord').onclick=()=>{if(!CUR)return;const n=CUR.verses[state.verse][0].split(/\s+/).length;
+  if(state.word<n-1)state.word++;else if(state.verse<CUR.verses.length-1){state.verse++;state.word=0;}
+  renderVerse();queuePublish();};
+$('prevWord').onclick=()=>{if(state.word>0)state.word--;else if(state.verse>0){state.verse--;state.word=CUR.verses[state.verse][0].split(/\s+/).length-1;}
+  renderVerse();queuePublish();};
+$('nextVerse').onclick=()=>{if(CUR&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;renderVerse();queuePublish();}};
+$('prevVerse').onclick=()=>{if(state.verse>0){state.verse--;state.word=-1;renderVerse();queuePublish();}};
+let audio=new Audio(),playAll=false;
+function ayahUrl(){return'https://cdn.islamic.network/quran/audio/128/'+$('reciterSelect').value+'/'+(CUR.first+state.verse)+'.mp3';}
+$('playVerse').onclick=()=>{if(!CUR)return;playAll=false;audio.src=ayahUrl();audio.play().catch(()=>$('audioStatus').textContent='Audio could not play.');};
+$('playSurah').onclick=()=>{if(!CUR)return;playAll=true;audio.src=ayahUrl();audio.play().catch(()=>{});};
+$('stopAudio').onclick=()=>{playAll=false;audio.pause();};
+audio.onended=()=>{if(playAll&&CUR&&state.verse<CUR.verses.length-1){state.verse++;state.word=-1;renderVerse();queuePublish();audio.src=ayahUrl();audio.play().catch(()=>{});}else playAll=false;};
+
+/* Qaida */
+const qaidaItems=[];
+LETTERS.forEach(([ar,nm])=>qaidaItems.push({ar,nm}));
+$('letters').innerHTML=LETTERS.map(([ar,nm],i)=>`<div class="letter" data-q="${i}"><span class="ar">${ar}</span><small>${nm}</small></div>`).join('');
+$('qaidaLessons').innerHTML=QAIDA_LESSONS.map(L=>{
+  const cells=[];for(let i=1;i<L.length;i+=2){const idx=qaidaItems.length;qaidaItems.push({ar:L[i],nm:L[i+1]});
+    cells.push(`<div class="letter" data-q="${idx}"><span class="ar">${L[i]}</span><small>${L[i+1]}</small></div>`);}
+  return`<div class="qaida-lesson"><h3>${esc(L[0])}</h3><div class="letters">${cells.join('')}</div></div>`;
+}).join('');
+function renderQaidaHighlight(){
+  document.querySelectorAll('.letter').forEach(el=>el.classList.toggle('hl',+el.dataset.q===state.qaida));
+}
+document.querySelectorAll('.letter').forEach(el=>el.onclick=()=>{
+  if(MODE!=='teacher')return;state.qaida=+el.dataset.q;renderQaidaHighlight();queuePublish();});
+
+/* Whiteboard */
+const board=$('board'),bctx=board.getContext('2d');
+let strokes=[],drawing=false,curStroke=null,penColor='#064E3B',erasing=false;
+const COLORS=['#064E3B','#17211D','#b3261e','#1a73e8','#b89728'];
+$('swatches').innerHTML=COLORS.map(c=>`<div class="sw ${c===penColor?'active':''}" data-c="${c}" style="background:${c}"></div>`).join('');
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>{penColor=s.dataset.c;erasing=false;
+  document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('active',x===s));});
+$('eraserBtn').onclick=()=>{erasing=true;};
+$('clearBoard').onclick=()=>{if(MODE!=='teacher')return;strokes=[];bctx.clearRect(0,0,board.width,board.height);publishBoard({type:'clear'});};
+function sizeBoard(){
+  const r=board.getBoundingClientRect();if(!r.width)return;
+  const keep=strokes.slice();
+  board.width=r.width*2;board.height=760;bctx.lineCap='round';bctx.lineJoin='round';
+  keep.forEach(s=>drawStroke(s.pts,s.color,s.erase));
+}
+function drawStroke(pts,color,erase){
+  if(!pts||pts.length<2)return;
+  bctx.strokeStyle=erase?'#ffffff':color;bctx.lineWidth=erase?26:5;
+  bctx.beginPath();
+  pts.forEach((p,i)=>{const x=p[0]*board.width,y=p[1]*board.height;i?bctx.lineTo(x,y):bctx.moveTo(x,y);});
+  bctx.stroke();
+}
+function boardPos(e){const r=board.getBoundingClientRect();
+  const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)/r.width,(t.clientY-r.top)/r.height];}
+board.addEventListener('pointerdown',e=>{if(MODE!=='teacher')return;drawing=true;
+  curStroke={pts:[boardPos(e)],color:penColor,erase:erasing};});
+board.addEventListener('pointermove',e=>{if(!drawing||MODE!=='teacher')return;
+  curStroke.pts.push(boardPos(e));
+  drawStroke(curStroke.pts.slice(-2),curStroke.color,curStroke.erase);
+  if(curStroke.pts.length%4===0)publishBoard({type:'stroke',pts:curStroke.pts.slice(-5),color:curStroke.color,erase:curStroke.erase});});
+['pointerup','pointerleave'].forEach(ev=>board.addEventListener(ev,()=>{
+  if(!drawing)return;drawing=false;strokes.push(curStroke);
+  publishBoard({type:'full',strokes:strokes.slice(-60)});curStroke=null;}));
+window.addEventListener('resize',()=>{if(state.tab==='board')sizeBoard();});
+
+/* record */
+let timerSec=0,timerInt=null,attendance='';
+$('timerBtn').onclick=()=>{if(timerInt){clearInterval(timerInt);timerInt=null;$('timerBtn').textContent='Start timer';}
+  else{timerInt=setInterval(()=>{timerSec++;$('timer').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0');},1000);
+  $('timerBtn').textContent='Pause';}};
+$('timerReset').onclick=()=>{timerSec=0;$('timer').textContent='00:00';};
+document.querySelectorAll('#attRow .chip').forEach(c=>c.onclick=()=>{attendance=c.dataset.att;
+  document.querySelectorAll('#attRow .chip').forEach(x=>x.classList.toggle('active',x===c));updateHomework();});
+function updateHomework(){
+  const txt='Assalamu alaikum, '+(CUR_STUDENT?CUR_STUDENT.name:'')+' class update. '
+    +($('progressNote').value?'Progress: '+$('progressNote').value+'. ':'')
+    +($('homeworkNote').value?'Homework: '+$('homeworkNote').value:'');
+  $('sendHomework').href='https://wa.me/?text='+encodeURIComponent(txt);
+}
 ['progressNote','homeworkNote'].forEach(id=>$(id).addEventListener('input',updateHomework));
-updateHomework();
-/* Persistence: call link, title, academy name */
-const CALL_FIELDS=[['waLink','waField'],['meetLink','meetField'],['zoomLink','zoomField']];
-(function migrateOldCall(){const old=store.get('nuh-callLink','');if(!old)return;
- const k=old.includes('meet.google')?'meetLink':old.includes('zoom')?'zoomLink':'waLink';
- if(!store.get('nuh-'+k,''))store.set('nuh-'+k,old);})();
-['waLink','meetLink','zoomLink','classTitle'].forEach(id=>{const v=store.get('nuh-'+id,'');if(v)$(id).value=v;
- $(id).addEventListener('input',()=>{store.set('nuh-'+id,$(id).value);markSaved();refreshQuickJoin();refreshQuickJoin();});});
-function markSaved(){CALL_FIELDS.forEach(([id,f])=>$(f).classList.toggle('has',!!$(id).value.trim()));}
-markSaved();
-if(role!=='student')setCall(callLinksFromForm(),'Your class');
-const savedAcademy=store.get('nuh-academy','');
-if(savedAcademy){$('academyName').textContent=savedAcademy;$('academySetting').value=savedAcademy;}
-$('saveAcademy').onclick=()=>{const v=$('academySetting').value.trim();if(!v)return;
- store.set('nuh-academy',v);$('academyName').textContent=v;};
-$('signOut').onclick=()=>{teacher=null;store.set('nuh-teacher',null);location.reload();};
-/* Class history (local) */
-function history(){return store.get('nuh-history-'+(teacher?teacher.name:''),[]);}
-function renderHistory(){const el=$('historyList');if(!el)return;const h=history();
- el.innerHTML=h.length?'':'<div class="empty">📚 No past classes yet.<br>Finish a class and save it here.</div>';
- h.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='hist-row';
-  d.innerHTML='<div>🗓️</div><div><b>'+r.student+'</b> · '+(r.attendance||'—')+'<br><span>'+r.date+(r.note?' · '+r.note:'')+'</span></div>';
-  el.appendChild(d);});}
-$('saveHistory').onclick=()=>{if(!teacher)return;const h=history();
- h.push({date:new Date().toLocaleString(),student:$('classTitle').dataset.student||$('classTitle').value.trim()||'Class',
-  attendance:attendance,note:$('progressNote').value.trim()});
- store.set('nuh-history-'+teacher.name,h);renderHistory();
- $('saveHistory').textContent='Saved ✓';setTimeout(()=>$('saveHistory').textContent='Finish class & save to history',2000);};
-render();
+$('finishClass').onclick=()=>{
+  const rec={date:new Date().toLocaleString('en-GB'),student:CUR_STUDENT.name,
+    teacher:ME.role==='owner'?'Owner':ME.name,attendance,note:$('progressNote').value};
+  if(ME.role==='owner'){SYS.history.push(rec);saveSys();}
+  else{TDEV.history.push(rec);saveT();}
+  $('exitClass').click();
+};
 </script>
 </body>
 </html>
