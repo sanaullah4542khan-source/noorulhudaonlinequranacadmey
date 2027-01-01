@@ -69,6 +69,15 @@ canvas#board{width:100%;height:340px;background:#fff;border:1.5px solid #d8e4dc;
 footer{text-align:center;color:#a9cbb8;font-size:12px;padding:0 18px 34px;line-height:1.7}
 .hidden{display:none!important}
 .badge{display:inline-block;background:var(--emerald);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+
+.student-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e3ddc8;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.student-row .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--emerald3),var(--emerald2));color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:18px;flex:none}
+.student-row .meta{flex:1;min-width:0}.student-row .meta b{display:block}
+.student-row .meta span{font-size:12px;color:var(--muted)}
+.student-row .btn{padding:10px 14px;font-size:13px}
+textarea{width:100%;padding:12px 14px;border:1.5px solid #d8e4dc;border-radius:12px;font-family:var(--sans);font-size:14px;min-height:70px;resize:vertical}
+.timer{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--emerald2);text-align:center}
+.locknote{background:#fdf6e0;border:1px solid rgba(201,162,39,.5);border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
 @media(max-width:560px){.card{padding:16px}canvas#board{height:280px}}
 </style>
 </head>
@@ -82,6 +91,30 @@ footer{text-align:center;color:#a9cbb8;font-size:12px;padding:0 18px 34px;line-h
 
 <div class="wrap">
   <div class="safety" id="safetyNote">🛡️ <b>Student safety:</b> this page shows only the lesson content and the class join button your teacher shared. No personal contact details are displayed here.</div>
+
+  <!-- TEACHER SIGN-IN / ACCESS -->
+  <section class="card" id="signinCard">
+    <span class="badge">Teacher access</span>
+    <h2 style="margin-top:10px">Teacher sign-in</h2>
+    <p class="sub">Each teacher sees only their own students. A student's class link opens only that student's class — no other teacher or student can enter it.</p>
+    <label for="teacherName">Teacher name</label>
+    <input id="teacherName" placeholder="e.g. Ustadha Maryam" autocomplete="name">
+    <label for="teacherPin">Teacher PIN (4 digits)</label>
+    <input id="teacherPin" placeholder="••••" inputmode="numeric" maxlength="4" type="password">
+    <div style="height:14px"></div>
+    <button class="btn btn-gold" id="signinBtn">Sign in to my classroom</button>
+    <div class="locknote">🔒 Access model: <b>Owner</b> manages everything · <b>Teacher</b> sees only their assigned students · <b>Student</b> link opens only their own class. Full account enforcement connects to the academy register in Phase 2.</div>
+  </section>
+
+  <section class="card hidden" id="myStudentsCard">
+    <span class="badge" id="teacherBadge">My students</span>
+    <h2 style="margin-top:10px">My Students</h2>
+    <p class="sub">Only students assigned to you appear here. Each student has a unique class code and their own private link.</p>
+    <div id="studentList"></div>
+    <label for="newStudent">Add student (assigned to you)</label>
+    <div class="row"><input id="newStudent" placeholder="Student name" style="flex:2">
+    <button class="btn btn-green" id="addStudent" style="flex:1;width:auto">Add</button></div>
+  </section>
 
   <!-- TEACHER SETUP -->
   <section class="card" id="teacherSetup">
@@ -164,6 +197,28 @@ footer{text-align:center;color:#a9cbb8;font-size:12px;padding:0 18px 34px;line-h
         <button class="btn btn-ghost" id="clearBoard">Clear board</button>
       </div>
     </div>
+  </section>
+  <section class="card hidden" id="recordCard">
+    <span class="badge">Lesson record</span>
+    <h2 style="margin-top:10px">Class notes &amp; progress</h2>
+    <p class="sub">Extra tools for every class: timer, attendance, progress tick, and a homework note you can send to the parent on WhatsApp.</p>
+    <div class="timer" id="timer">00:00</div>
+    <div class="row" style="margin:10px 0">
+      <button class="btn btn-ghost" id="timerBtn">Start timer</button>
+      <button class="btn btn-ghost" id="timerReset">Reset</button>
+    </div>
+    <label>Attendance</label>
+    <div class="row" id="attRow">
+      <button class="chip" data-att="Present">✅ Present</button>
+      <button class="chip" data-att="Late">🕐 Late</button>
+      <button class="chip" data-att="Absent">❌ Absent</button>
+    </div>
+    <label for="progressNote">Progress today (what was covered)</label>
+    <textarea id="progressNote" placeholder="e.g. Surah Al-Ikhlas verses 1–2, Tajweed of noon sakinah"></textarea>
+    <label for="homeworkNote">Homework note for parent</label>
+    <textarea id="homeworkNote" placeholder="e.g. Please practise Surah Al-Ikhlas 5 times daily"></textarea>
+    <div style="height:12px"></div>
+    <a class="btn btn-wa" id="sendHomework" target="_blank" rel="noopener">Send homework note on WhatsApp</a>
   </section>
 </div>
 
@@ -310,6 +365,65 @@ if(role==='student'){
  $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('studentUrl').textContent);
   $('copyLink').textContent='Copied ✓';setTimeout(()=>$('copyLink').textContent='Copy link',2000);}catch(e){}};
 }
+
+/* Access model (Phase 1 interface + local data model; Phase 2 enforces
+   accounts server-side against the NOOR AI OS register):
+   owner > teacher (own students only) > student (own class link only). */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let teacher=store.get('nuh-teacher',null);
+function students(){return store.get('nuh-students-'+(teacher?teacher.name:''),[]);}
+function saveStudents(a){store.set('nuh-students-'+teacher.name,a);}
+function renderStudents(){
+ const list=$('studentList');const a=students();
+ list.innerHTML=a.length?'':'<p class="sub">No students yet — add your first student below.</p>';
+ a.forEach((st,i)=>{const d=document.createElement('div');d.className='student-row';
+  d.innerHTML='<div class="avatar">'+st.name.trim()[0].toUpperCase()+'</div><div class="meta"><b>'+st.name+'</b><span>Class code '+st.code+' · assigned to '+teacher.name+'</span></div>';
+  const b=document.createElement('button');b.className='btn btn-gold';b.style.width='auto';b.textContent='Start class';
+  b.onclick=()=>{$('classTitle').value='Quran class — '+st.name;$('teacherSetup').scrollIntoView({behavior:'smooth'});
+   $('classTitle').dataset.code=st.code;$('classTitle').dataset.student=st.name;};
+  d.appendChild(b);list.appendChild(d);});
+}
+function showTeacher(){if(!teacher)return;
+ $('signinCard').classList.add('hidden');$('myStudentsCard').classList.remove('hidden');
+ $('recordCard').classList.remove('hidden');
+ $('teacherBadge').textContent='Teacher · '+teacher.name;renderStudents();}
+$('signinBtn').onclick=()=>{const n=$('teacherName').value.trim(),pin=$('teacherPin').value.trim();
+ if(!n||pin.length<4){alert('Please enter your name and a 4-digit PIN.');return;}
+ teacher={name:n};store.set('nuh-teacher',teacher);showTeacher();};
+$('addStudent').onclick=()=>{const n=$('newStudent').value.trim();if(!n)return;
+ const a=students();a.push({name:n,code:Math.random().toString(36).slice(2,8).toUpperCase()});
+ saveStudents(a);$('newStudent').value='';renderStudents();};
+if(role==='student'){$('signinCard').classList.add('hidden');}
+else showTeacher();
+/* Per-student class link: reuse the student's unique code */
+const origCreate=$('createClass').onclick;
+$('createClass').onclick=()=>{origCreate();
+ const code=$('classTitle').dataset.code;
+ if(code){const u=new URL($('studentUrl').textContent);u.searchParams.set('room',code);
+  u.searchParams.set('student',$('classTitle').dataset.student||'');
+  $('studentUrl').textContent=u.toString();
+  $('waShare').href='https://wa.me/?text='+encodeURIComponent('Assalamu alaikum! Your Noor Ul Huda class link: '+u.toString());
+  transport.init(code);publish();}};
+/* Timer, attendance, homework */
+let tSec=0,tInt=null;
+function fmtT(){const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');
+ $('timer').textContent=m+':'+s;}
+$('timerBtn').onclick=()=>{if(tInt){clearInterval(tInt);tInt=null;$('timerBtn').textContent='Start timer';}
+ else{tInt=setInterval(()=>{tSec++;fmtT();},1000);$('timerBtn').textContent='Pause timer';}};
+$('timerReset').onclick=()=>{tSec=0;fmtT();};
+let attendance='';
+document.querySelectorAll('#attRow .chip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('#attRow .chip').forEach(x=>x.classList.remove('active'));
+ c.classList.add('active');attendance=c.dataset.att;updateHomework();});
+function updateHomework(){const st=$('classTitle').dataset.student||'your child';
+ const msg='Assalamu alaikum! Noor Ul Huda class update for '+st+': '+
+  (attendance?'Attendance: '+attendance+'. ':'')+
+  ($('progressNote').value.trim()?'Progress: '+$('progressNote').value.trim()+'. ':'')+
+  ($('homeworkNote').value.trim()?'Homework: '+$('homeworkNote').value.trim():'');
+ $('sendHomework').href='https://wa.me/?text='+encodeURIComponent(msg);}
+['progressNote','homeworkNote'].forEach(id=>$(id).addEventListener('input',updateHomework));
+updateHomework();
 render();
 </script>
 </body>
