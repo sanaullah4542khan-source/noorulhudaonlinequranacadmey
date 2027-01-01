@@ -6,7 +6,7 @@
 <title>Noor Ul Huda — Academy System</title>
 <meta name="description" content="Noor Ul Huda Online Quran Academy — academy system: teachers, students and live interactive classroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 :root{--deep:#022C22;--emerald:#064E3B;--green:#065F46;--gold:#D4AF37;--gold2:#b89728;--ivory:#F8F7F1;--ink:#17211D;--muted:#53655D;--border:#DDE5DF;--red:#b3261e}
@@ -68,7 +68,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .qtools select{flex:2;min-width:180px;width:auto}
 .surah-name{font-family:Fraunces,serif;font-size:24px;color:var(--emerald);text-align:center;margin-top:16px}
 .verse-no{text-align:center;color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.1em}
-.arabic{font-family:Amiri,serif;font-size:40px;line-height:2;text-align:center;direction:rtl;padding:14px 6px}
+.arabic{font-family:'Amiri Quran','Scheherazade New',serif;font-size:40px;line-height:2.15;text-align:center;direction:rtl;padding:14px 6px}
 .arabic .w{cursor:pointer;padding:2px 6px;border-radius:10px;transition:.15s}
 .arabic .w.hl{background:linear-gradient(135deg,var(--gold),#ecd27a);color:#231a02;box-shadow:0 4px 14px rgba(212,175,55,.5)}
 .translit{text-align:center;color:var(--muted);font-style:italic}
@@ -77,7 +77,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .navrow .btn{flex:1;width:auto;min-width:110px}
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px;margin-top:12px}
 .letter{border:1.5px solid var(--border);border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;background:#fff}
-.letter .ar{font-family:Amiri,serif;font-size:34px;display:block}
+.letter .ar{font-family:'Scheherazade New',serif;font-size:34px;display:block}
 .letter small{color:var(--muted);font-weight:700}
 .letter.hl{background:linear-gradient(135deg,var(--gold),#ecd27a);border-color:var(--gold)}
 .qaida-lesson{margin-top:18px}
@@ -91,6 +91,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .timer{font-family:Fraunces,serif;font-size:40px;color:var(--emerald);text-align:center}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.bismillah{font-family:'Amiri Quran','Scheherazade New',serif;font-size:clamp(30px,7vw,46px);text-align:center;color:var(--emerald);line-height:1.9;margin-top:10px}
+.bismillah-en{text-align:center;color:var(--muted);font-style:italic;font-size:14px;margin-bottom:4px}
+.picklist{display:grid;gap:9px;margin-top:14px}
+.pickitem{border:1.5px solid var(--border);border-radius:14px;padding:13px 15px;cursor:pointer;background:#fff;text-align:left;font:inherit;width:100%}
+.pickitem b{color:var(--emerald)}
+.pickitem small{color:var(--muted);display:block}
+.pickitem.sel{border-color:var(--gold);background:rgba(212,175,55,.1);box-shadow:0 6px 18px rgba(212,175,55,.25)}
+.big-arabic{font-family:'Amiri Quran','Scheherazade New',serif;font-size:clamp(30px,7vw,44px);line-height:2.1;text-align:center;direction:rtl;color:var(--ink);padding:10px 4px}
+.ref{text-align:center;color:var(--gold2);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -155,6 +165,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
       <div class="tabs">
         <button class="tab active" data-tab="quran">📖 Quran</button>
         <button class="tab" data-tab="qaida">🔤 Qaida</button>
+        <button class="tab" data-tab="duas">🤲 Duas</button>
+        <button class="tab" data-tab="hadith">📜 Hadith</button>
         <button class="tab" data-tab="board">✏️ Whiteboard</button>
       </div>
       <div id="paneQuran">
@@ -166,6 +178,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
           <button class="chip" id="fontDown">A−</button>
           <button class="chip" id="fontUp">A+</button>
         </div>
+        <div class="bismillah" id="bismillahLine">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+        <div class="bismillah-en" id="bismillahEn">In the name of Allah, the Most Gracious, the Most Merciful</div>
         <div class="surah-name" id="surahName"></div>
         <div class="verse-no" id="verseNo"></div>
         <div class="arabic" id="arabicText"></div>
@@ -192,6 +206,31 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
       <div id="paneQaida" class="hidden">
         <div class="letters" id="letters"></div>
         <div id="qaidaLessons"></div>
+      </div>
+      <div id="paneDuas" class="hidden">
+        <div class="surah-name" id="duaTitle"></div>
+        <div class="verse-no" id="duaNo"></div>
+        <div class="big-arabic" id="duaArabic"></div>
+        <div class="translit" id="duaTranslit"></div>
+        <div class="translation" id="duaMeaning"></div>
+        <div class="ref" id="duaRef" style="margin-top:8px"></div>
+        <div class="navrow" id="duaNav">
+          <button class="btn btn-ghost" id="prevDua">← Prev dua</button>
+          <button class="btn btn-gold" id="nextDua">Next dua →</button>
+        </div>
+        <div class="picklist" id="duaList"></div>
+      </div>
+      <div id="paneHadith" class="hidden">
+        <div class="surah-name">40 Hadith</div>
+        <div class="verse-no" id="hadithNo"></div>
+        <div class="big-arabic" id="hadithArabic"></div>
+        <div class="translation" id="hadithMeaning"></div>
+        <div class="ref" id="hadithRef" style="margin-top:8px"></div>
+        <div class="navrow" id="hadithNav">
+          <button class="btn btn-ghost" id="prevHadith">← Prev hadith</button>
+          <button class="btn btn-gold" id="nextHadith">Next hadith →</button>
+        </div>
+        <div class="picklist" id="hadithList"></div>
       </div>
       <div id="paneBoard" class="hidden">
         <div class="swatches" id="swatches"></div>
@@ -485,7 +524,7 @@ function renderPast(){
 
 /* ---------- classroom + live sync ---------- */
 let MODE='teacher';                 // teacher | student
-let state={tab:'quran',surah:1,verse:0,word:-1,view:'word',trans:true,font:40,qaida:-1};
+let state={tab:'quran',surah:1,verse:0,word:-1,view:'word',trans:true,font:40,qaida:-1,dua:0,hadith:0};
 let CUR=null;                       // {name,arabic,verses:[[ar,tr,en]],first}
 const BUILTIN={1:0,108:1,103:2,112:3,113:4,114:5};
 const FIRST_AYAH={1:1,108:6205,103:6177,112:6222,113:6226,114:6231};
@@ -533,7 +572,7 @@ async function applyRemoteState(d){
   state=Object.assign(state,d);
   switchTab(state.tab||'quran',true);
   if(surahChanged||!CUR)await loadSurah(state.surah,true);
-  renderVerse();renderQaidaHighlight();
+  renderVerse();renderQaidaHighlight();renderDua();renderHadith();
 }
 function applyRemoteBoard(d){
   if(d.type==='clear'){bctx.clearRect(0,0,board.width,board.height);strokes=[];}
@@ -551,6 +590,8 @@ function startClass(student,mode){
   $('exitClass').classList.toggle('hidden',mode==='student'&&!ME.role);
   $('qNav').classList.toggle('hidden',mode==='student');
   $('boardTools').classList.toggle('hidden',mode==='student');
+  $('duaNav').classList.toggle('hidden',mode==='student');
+  $('hadithNav').classList.toggle('hidden',mode==='student');
   $('waLink').value=LINKS.wa;$('meetLink').value=LINKS.meet;$('zoomLink').value=LINKS.zoom;
   updateStudentLink();renderJoinButtons();
   if(!CUR)loadSurah(1,true);
@@ -589,6 +630,8 @@ function switchTab(t,remote){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
   $('paneQuran').classList.toggle('hidden',t!=='quran');
   $('paneQaida').classList.toggle('hidden',t!=='qaida');
+  $('paneDuas').classList.toggle('hidden',t!=='duas');
+  $('paneHadith').classList.toggle('hidden',t!=='hadith');
   $('paneBoard').classList.toggle('hidden',t!=='board');
   if(t==='board')sizeBoard();
   if(!remote)queuePublish();
@@ -616,6 +659,8 @@ $('surahSelect').onchange=e=>{if(MODE==='teacher')loadSurah(+e.target.value);};
 function renderVerse(){
   if(!CUR)return;
   const v=CUR.verses[state.verse];if(!v)return;
+  $('bismillahLine').style.display=state.surah===9?'none':'block';
+  $('bismillahEn').style.display=(state.surah===9||!state.trans)?'none':'block';
   $('surahName').textContent='Surah '+CUR.name+' · '+CUR.arabic;
   $('verseNo').textContent='VERSE '+(state.verse+1)+' / '+CUR.verses.length;
   const words=v[0].split(/\s+/);
@@ -699,6 +744,105 @@ board.addEventListener('pointermove',e=>{if(!drawing||MODE!=='teacher')return;
   if(!drawing)return;drawing=false;strokes.push(curStroke);
   publishBoard({type:'full',strokes:strokes.slice(-60)});curStroke=null;}));
 window.addEventListener('resize',()=>{if(state.tab==='board')sizeBoard();});
+
+const DUAS=[
+["Morning — waking up","اَلْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Alhamdu lillahil-lazee ahyaanaa ba'da maa amaatanaa wa ilayhin-nushoor","All praise is for Allah who gave us life after death, and to Him is the return.","Bukhari"],
+["Morning & evening — protection","بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ","Bismillahil-lazee laa yadurru ma'asmihee shay'un fil-ardi wa laa fis-samaa'i wa huwas-samee'ul-'aleem","In the name of Allah, with whose name nothing on earth or in heaven can cause harm. He is the All-Hearing, the All-Knowing. (3 times)","Abu Dawud, Tirmidhi"],
+["Morning & evening — contentment","رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","Radeetu billahi rabban, wa bil-Islaami deenan, wa bi-Muhammadin sallallaahu 'alayhi wa sallama nabiyyaa","I am pleased with Allah as my Lord, Islam as my religion, and Muhammad ﷺ as my Prophet. (3 times)","Abu Dawud"],
+["Sayyidul Istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","Allaahumma anta rabbee, laa ilaaha illaa anta, khalaqtanee wa anaa 'abduka, wa anaa 'alaa 'ahdika wa wa'dika mastata'tu. A'uzu bika min sharri maa sana'tu. Abuu'u laka bini'matika 'alayya wa abuu'u bizambee faghfir lee, fa-innahu laa yaghfiruz-zunooba illaa anta","O Allah, You are my Lord, none has the right to be worshipped but You. You created me and I am Your servant. I keep Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and my sins, so forgive me — none forgives sins but You.","Bukhari"],
+["Entering the home","بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا","Bismillaahi walajnaa, wa bismillaahi kharajnaa, wa 'alallaahi rabbinaa tawakkalnaa","In the name of Allah we enter, in the name of Allah we leave, and upon Allah our Lord we rely.","Abu Dawud"],
+["Leaving the home","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","Bismillaahi tawakkaltu 'alallaahi, wa laa hawla wa laa quwwata illaa billaah","In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.","Abu Dawud, Tirmidhi"],
+["Before eating","بِسْمِ اللَّهِ","Bismillaah","In the name of Allah. (If forgotten: Bismillaahi awwalahu wa aakhirahu — in the name of Allah, at its beginning and its end.)","Abu Dawud, Tirmidhi"],
+["After eating","اَلْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ","Alhamdu lillahil-lazee at'amanee haazaa wa razaqaneehi min ghayri hawlin minnee wa laa quwwah","All praise is for Allah who fed me this and provided it without any power from me.","Abu Dawud, Tirmidhi"],
+["Entering the toilet","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","Allaahumma innee a'uzu bika minal-khubusi wal-khabaa'is","O Allah, I seek refuge in You from the male and female devils.","Bukhari, Muslim"],
+["Leaving the toilet","غُفْرَانَكَ","Ghufraanak","I seek Your forgiveness.","Abu Dawud, Tirmidhi"],
+["Before sleeping","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismikallaahumma amootu wa ahyaa","In Your name, O Allah, I die and I live.","Bukhari"],
+["Ayat-ul-Kursi (before sleep)","اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ","Allaahu laa ilaaha illaa huwal-hayyul-qayyoom. Laa ta'khuzuhu sinatun wa laa nawm. Lahu maa fis-samaawaati wa maa fil-ard. Man zal-lazee yashfa'u 'indahu illaa bi-iznihi. Ya'lamu maa bayna aydeehim wa maa khalfahum. Wa laa yuheetoona bi-shay'in min 'ilmihee illaa bimaa shaa'a. Wasi'a kursiyyuhus-samaawaati wal-ard, wa laa ya'ooduhu hifzuhumaa. Wa huwal-'aliyyul-'azeem","Allah — none has the right to be worshipped but He, the Ever-Living, the Sustainer. Neither drowsiness nor sleep overtakes Him. To Him belongs all in the heavens and earth. Who can intercede with Him except by His permission? He knows what is before them and behind them, and they encompass nothing of His knowledge except what He wills. His Kursi extends over the heavens and earth, and preserving them does not tire Him. He is the Most High, the Most Great. (Quran 2:255)","Quran 2:255; Bukhari"],
+["Entering the masjid","اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","Allaahummaftah lee abwaaba rahmatik","O Allah, open for me the doors of Your mercy.","Muslim"],
+["Leaving the masjid","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","Allaahumma innee as'aluka min fadlik","O Allah, I ask You from Your bounty.","Muslim"],
+["After wudu","أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ","Ashhadu an laa ilaaha illallaahu wahdahu laa shareeka lahu, wa ashhadu anna Muhammadan 'abduhu wa rasooluh","I bear witness that none has the right to be worshipped but Allah alone, without partner, and Muhammad is His servant and Messenger.","Muslim"],
+["When sneezing","اَلْحَمْدُ لِلَّهِ","Alhamdu lillaah","All praise is for Allah. (Reply: Yarhamukallaah — may Allah have mercy on you.)","Bukhari"],
+["When it rains","اللَّهُمَّ صَيِّبًا نَافِعًا","Allaahumma sayyiban naafi'aa","O Allah, (make it) beneficial rain.","Bukhari"],
+["Travelling","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ","Subhaanal-lazee sakhkhara lanaa haazaa wa maa kunnaa lahu muqrineen, wa innaa ilaa rabbinaa lamunqaliboon","Glory be to Him who has subjected this to us, and we could not have done it ourselves; and to our Lord we shall return.","Muslim"],
+["For parents","رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Rabbir-hamhumaa kamaa rabbayaanee sagheeraa","My Lord, have mercy on them (my parents) as they raised me when I was small. (Quran 17:24)","Quran 17:24"],
+["For knowledge","رَّبِّ زِدْنِي عِلْمًا","Rabbi zidnee 'ilmaa","My Lord, increase me in knowledge. (Quran 20:114)","Quran 20:114"],
+["Good of both worlds","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'azaaban-naar","Our Lord, give us good in this world and good in the Hereafter, and shield us from the punishment of the Fire. (Quran 2:201)","Quran 2:201"],
+["When worried or sad","اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ","Allaahumma innee a'uzu bika minal-hammi wal-hazan","O Allah, I seek refuge in You from worry and grief.","Bukhari"],
+["Thanking someone","جَزَاكَ اللَّهُ خَيْرًا","Jazaakallaahu khayran","May Allah reward you with goodness.","Tirmidhi"],
+["Seeing someone smile / good news","بَارَكَ اللَّهُ لَكَ","Baarakallaahu lak","May Allah bless you.","Abu Dawud"]
+];
+
+const HADITH=[
+["إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ","Actions are only by intentions.","Bukhari & Muslim"],
+["الطُّهُورُ شَطْرُ الإِيمَانِ","Purity is half of faith.","Muslim"],
+["لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","None of you truly believes until he loves for his brother what he loves for himself.","Bukhari & Muslim"],
+["مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ","Whoever believes in Allah and the Last Day, let him speak good or remain silent.","Bukhari & Muslim"],
+["الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ","A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari & Muslim"],
+["إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا","Allah is Pure and accepts only that which is pure.","Muslim"],
+["الدِّينُ النَّصِيحَةُ","Religion is sincere advice.","Muslim"],
+["مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ","Part of the excellence of a person's Islam is leaving what does not concern him.","Tirmidhi"],
+["لَا ضَرَرَ وَلَا ضِرَارَ","There should be neither harming nor reciprocating harm.","Ibn Majah"],
+["مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ أَعَدَّ اللَّهُ لَهُ فِي الْجَنَّةِ نُزُلًا","Whoever goes to the masjid morning or evening, Allah prepares for him a place in Paradise.","Bukhari & Muslim"],
+["خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ","The best of you are those who learn the Quran and teach it.","Bukhari"],
+["اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ","Read the Quran, for it will come on the Day of Resurrection as an intercessor for its companions.","Muslim"],
+["أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ","The most beloved deeds to Allah are the most consistent, even if small.","Bukhari & Muslim"],
+["الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ","A good word is charity.","Bukhari & Muslim"],
+["تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ","Your smile in the face of your brother is charity.","Tirmidhi"],
+["مَنْ لَا يَرْحَمُ لَا يُرْحَمُ","Whoever does not show mercy will not be shown mercy.","Bukhari & Muslim"],
+["الرَّاحِمُونَ يَرْحَمُهُمُ الرَّحْمَنُ","The merciful are shown mercy by the Most Merciful.","Abu Dawud, Tirmidhi"],
+["إِنَّمَا بُعِثْتُ لِأُتَمِّمَ مَكَارِمَ الأَخْلَاقِ","I was sent only to perfect noble character.","Ahmad"],
+["أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا","The most complete of believers in faith are the best of them in character.","Abu Dawud, Tirmidhi"],
+["الْبِرُّ حُسْنُ الْخُلُقِ","Righteousness is good character.","Muslim"],
+["لَيْسَ الْمُؤْمِنُ بِالطَّعَّانِ وَلَا اللَّعَّانِ وَلَا الْفَاحِشِ وَلَا الْبَذِيءِ","A believer is not a slanderer, nor one who curses, nor immoral, nor foul-mouthed.","Tirmidhi"],
+["مَنْ حَفِظَ عَلَى أُمَّتِي أَرْبَعِينَ حَدِيثًا بَعَثَهُ اللَّهُ فَقِيهًا","Whoever preserves forty hadith for my Ummah, Allah will raise him as a scholar. (chain discussed by scholars)","Bayhaqi"],
+["طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ","Seeking knowledge is an obligation upon every Muslim.","Ibn Majah"],
+["مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ","Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise.","Muslim"],
+["إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ يُتْقِنَهُ","Allah loves that when one of you does a deed, he does it with excellence.","Bayhaqi"],
+["الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى","The upper hand (giving) is better than the lower hand (taking).","Bukhari & Muslim"],
+["اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ","Fear Allah wherever you are, follow a bad deed with a good one to erase it, and treat people with good character.","Tirmidhi"],
+["لَا تَحَاسَدُوا وَلَا تَنَاجَشُوا وَلَا تَبَاغَضُوا","Do not envy one another, do not inflate prices, do not hate one another.","Muslim"],
+["الْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا","A believer to another believer is like a building, each part strengthening the other.","Bukhari & Muslim"],
+["مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ كَمَثَلِ الْجَسَدِ","The example of believers in their love and mercy is like one body.","Bukhari & Muslim"],
+["سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّهُ","Seven whom Allah will shade in His shade on the Day when there is no shade but His. (including a youth who grew up worshipping Allah)","Bukhari & Muslim"],
+["إِنَّ أَحَبَّكُمْ إِلَيَّ وَأَقْرَبَكُمْ مِنِّي مَجْلِسًا يَوْمَ الْقِيَامَةِ أَحَاسِنُكُمْ أَخْلَاقًا","The most beloved of you to me and closest to me on the Day of Resurrection are the best of you in character.","Tirmidhi"],
+["مَنْ تَوَضَّأَ فَأَحْسَنَ الْوُضُوءَ خَرَجَتْ خَطَايَاهُ مِنْ جَسَدِهِ","Whoever performs wudu well, his sins leave his body.","Muslim"],
+["الصَّلَوَاتُ الْخَمْسُ كَفَّارَاتٌ لِمَا بَيْنَهُنَّ","The five prayers are expiations for what is between them.","Muslim"],
+["أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ","The closest a servant is to his Lord is while he is prostrating.","Muslim"],
+["الدُّعَاءُ هُوَ الْعِبَادَةُ","Dua is worship.","Abu Dawud, Tirmidhi"],
+["مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ","Whoever says SubhanAllahi wa bihamdihi one hundred times a day, his sins are erased.","Bukhari & Muslim"],
+["كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ ثَقِيلَتَانِ فِي الْمِيزَانِ حَبِيبَتَانِ إِلَى الرَّحْمَنِ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ","Two words light on the tongue, heavy on the scale, beloved to the Most Merciful: SubhanAllahi wa bihamdihi, SubhanAllahil-Azeem.","Bukhari & Muslim"],
+["رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ","The pleasure of the Lord is in the pleasure of the parent.","Tirmidhi"],
+["الْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ","Paradise lies beneath the feet of mothers.","Nasai"]
+];
+
+/* Duas + Hadith */
+function renderDua(){
+  const d=DUAS[state.dua];if(!d)return;
+  $('duaTitle').textContent=d[0];
+  $('duaNo').textContent='DUA '+(state.dua+1)+' / '+DUAS.length;
+  $('duaArabic').textContent=d[1];
+  $('duaTranslit').textContent=d[2];
+  $('duaMeaning').textContent=d[3];
+  $('duaRef').textContent=d[4];
+  document.querySelectorAll('#duaList .pickitem').forEach((el,i)=>el.classList.toggle('sel',i===state.dua));
+}
+function renderHadith(){
+  const d=HADITH[state.hadith];if(!d)return;
+  $('hadithNo').textContent='HADITH '+(state.hadith+1)+' / '+HADITH.length;
+  $('hadithArabic').textContent=d[0];
+  $('hadithMeaning').textContent=d[1];
+  $('hadithRef').textContent=d[2];
+  document.querySelectorAll('#hadithList .pickitem').forEach((el,i)=>el.classList.toggle('sel',i===state.hadith));
+}
+$('duaList').innerHTML=DUAS.map((d,i)=>`<button class="pickitem" data-dua="${i}"><b>${i+1}. ${esc(d[0])}</b><small>${esc(d[4])}</small></button>`).join('');
+$('hadithList').innerHTML=HADITH.map((d,i)=>`<button class="pickitem" data-hadith="${i}"><b>Hadith ${i+1}</b><small>${esc(d[1].slice(0,70))}…</small></button>`).join('');
+document.querySelectorAll('[data-dua]').forEach(b=>b.onclick=()=>{if(MODE!=='teacher')return;state.dua=+b.dataset.dua;renderDua();queuePublish();window.scrollTo({top:0,behavior:'smooth'});});
+document.querySelectorAll('[data-hadith]').forEach(b=>b.onclick=()=>{if(MODE!=='teacher')return;state.hadith=+b.dataset.hadith;renderHadith();queuePublish();window.scrollTo({top:0,behavior:'smooth'});});
+$('nextDua').onclick=()=>{state.dua=Math.min(DUAS.length-1,state.dua+1);renderDua();queuePublish();};
+$('prevDua').onclick=()=>{state.dua=Math.max(0,state.dua-1);renderDua();queuePublish();};
+$('nextHadith').onclick=()=>{state.hadith=Math.min(HADITH.length-1,state.hadith+1);renderHadith();queuePublish();};
+$('prevHadith').onclick=()=>{state.hadith=Math.max(0,state.hadith-1);renderHadith();queuePublish();};
+renderDua();renderHadith();
 
 /* record */
 let timerSec=0,timerInt=null,attendance='';
