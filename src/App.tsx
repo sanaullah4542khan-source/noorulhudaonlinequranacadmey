@@ -1,10 +1,10 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { SafirHero } from './components/SafirHero';
 import { RevealOnScroll } from './components/RevealOnScroll';
 import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { SAFIR_CONTACT, getSafirWhatsAppUrl } from './data/safirData';
-import { WHATSAPP_IMAGE } from './data/userImagesEager';
+import { LazyOnVisible } from './components/LazyOnVisible';
 
 // Below-fold sections load in their own chunks after the first paint, so the
 // header + hero appear fast instead of waiting for the whole page bundle.
@@ -22,6 +22,12 @@ const AdmissionFormModal = lazy(() => import('./components/AdmissionFormModal').
 export default function App() {
   const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
+  const [whatsAppImage, setWhatsAppImage] = useState<string>('');
+  useEffect(() => {
+    const load = () => { import('./data/userImagesEager').then(m => setWhatsAppImage(m.WHATSAPP_IMAGE)).catch(() => {}); };
+    const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void) => number);
+    if (ric) ric(load); else { const id = window.setTimeout(load, 1200); return () => window.clearTimeout(id); }
+  }, []);
 
   const handleOpenFreeTrial = (courseId?: string) => {
     void courseId; // every trial button opens the same premium admission form
@@ -57,62 +63,64 @@ export default function App() {
         </div>
 
         {/* 3. Start learning in three simple steps */}
-        <RevealOnScroll direction="up" delay={40}>
+        <LazyOnVisible><RevealOnScroll direction="up" delay={40}>
           <Suspense fallback={null}>
             <ThreeStepsSection onOpenEnrollment={() => handleOpenFreeTrial()} />
           </Suspense>
-        </RevealOnScroll>
+        </RevealOnScroll></LazyOnVisible>
 
         {/* 4. Complete course catalogue with search, filters and details */}
-        <RevealOnScroll direction="up" delay={40}>
+        <LazyOnVisible><RevealOnScroll direction="up" delay={40}>
           <Suspense fallback={null}>
             <SafirCoursesSection onOpenFreeTrial={handleOpenFreeTrial} />
           </Suspense>
-        </RevealOnScroll>
+        </RevealOnScroll></LazyOnVisible>
 
         {/* 5. Trust, academy strengths and learning outcomes */}
-        <RevealOnScroll direction="up" delay={40}>
+        <LazyOnVisible><RevealOnScroll direction="up" delay={40}>
           <Suspense fallback={null}>
             <WhyChooseUsSection onOpenDemo={() => handleOpenFreeTrial()} />
           </Suspense>
-        </RevealOnScroll>
+        </RevealOnScroll></LazyOnVisible>
 
         {/* 6. Academy introduction */}
-        <div id="about-us">
+        <LazyOnVisible><div id="about-us">
           <Suspense fallback={null}>
             <SafirAboutSection onOpenFreeTrial={() => handleOpenFreeTrial()} />
           </Suspense>
-        </div>
+        </div></LazyOnVisible>
 
 
 
         {/* 9. Transparent monthly plans, presented before payment details */}
-        <RevealOnScroll direction="up" delay={40}>
+        <LazyOnVisible><RevealOnScroll direction="up" delay={40}>
           <Suspense fallback={null}>
             <SafirPricingSection onSelectPlan={() => handleOpenFreeTrial()} />
           </Suspense>
-        </RevealOnScroll>
+        </RevealOnScroll></LazyOnVisible>
 
         {/* 10. Secure payment options for local and international families */}
-        <RevealOnScroll direction="up" delay={40}>
+        <LazyOnVisible><RevealOnScroll direction="up" delay={40}>
           <Suspense fallback={null}>
             <PaymentMethodsSection onOpenFreeTrial={() => handleOpenFreeTrial()} />
           </Suspense>
-        </RevealOnScroll>
+        </RevealOnScroll></LazyOnVisible>
 
 
         {/* 9. Contact & Admissions Section */}
-        <div id="contact">
+        <LazyOnVisible><div id="contact">
           <Suspense fallback={null}>
             <SafirContactSection />
           </Suspense>
-        </div>
+        </div></LazyOnVisible>
       </main>
 
       {/* 10. Premium Academy Footer */}
-      <Suspense fallback={null}>
-        <SafirFooter onNavigateSection={handleScrollToSection} />
-      </Suspense>
+      <LazyOnVisible minHeight={200}>
+        <Suspense fallback={null}>
+          <SafirFooter onNavigateSection={handleScrollToSection} />
+        </Suspense>
+      </LazyOnVisible>
 
       {/* Modals */}
       {isTrialModalOpen && (
@@ -147,7 +155,7 @@ export default function App() {
           title={`Chat with Noor Ul Huda Online Quran Academy on WhatsApp (${SAFIR_CONTACT.phone})`}
         >
           <img
-            src={WHATSAPP_IMAGE}
+            src={whatsAppImage || undefined}
             alt="Chat with Noor Ul Huda Academy on WhatsApp"
             className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shadow-2xl hover:scale-110 active:scale-95 transition-all"
           />

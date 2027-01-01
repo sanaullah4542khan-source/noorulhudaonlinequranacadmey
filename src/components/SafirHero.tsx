@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { BookOpen, Sparkles, CheckCircle2, ArrowRight, ShieldCheck, Award, Star, Users, Video, MessageCircle } from 'lucide-react';
 import { SAFIR_CONTACT, getSafirWhatsAppUrl } from '../data/safirData';
-import { HERO_IMAGE } from '../data/userImagesEager';
 import { useLanguage } from '../context/LanguageContext';
 
 interface SafirHeroProps {
@@ -14,6 +13,12 @@ export const SafirHero: React.FC<SafirHeroProps> = ({
   onExploreCourses
 }) => {
   const { t, isRtl, isArabic, isUrdu } = useLanguage();
+  const [heroImage, setHeroImage] = useState<string>('');
+  useEffect(() => {
+    let alive = true;
+    import('../data/heroImage').then(m => { if (alive) setHeroImage(m.HERO_IMAGE); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   return (
     <section className="relative bg-[#022C22] text-white pt-4 sm:pt-8 lg:pt-10 pb-12 sm:pb-16 lg:pb-24 overflow-hidden border-b border-[#065F46]">
@@ -228,7 +233,7 @@ export const SafirHero: React.FC<SafirHeroProps> = ({
               <div className="relative rounded-t-[3.5rem] rounded-b-2xl overflow-hidden bg-[#022C22] border-2 border-[#D4AF37]/60 shadow-2xl group">
                 {/* Visual Image: Holy Quran on Wooden Rehal */}
                 <img
-                  src={HERO_IMAGE}
+                  src={heroImage || undefined}
                   alt="Mother and child in a live online Quran class for kids at Noor Ul Huda Online Quran Academy"
                   className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
                   fetchPriority="high"

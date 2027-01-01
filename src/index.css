@@ -549,3 +549,21 @@ footer a { position: relative; }
 
 /* Stronger contrast for text sitting on photos anywhere */
 section img + div h3, section img + div p { text-shadow: 0 2px 14px rgba(2,44,34,.65); }
+
+
+/* ── Premium typography pass (2027-01-01) ─────────────────────────────
+   High-quality type only: Fraunces optical display, Manrope body,
+   Amiri Quran for Arabic. Refined scale, spacing and rendering. */
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "kern" 1, "liga" 1; }
+h1, h2, h3, .font-heading, .font-serif {
+  font-family: 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+h1 { line-height: 1.08; }
+h2 { line-height: 1.14; }
+h3 { line-height: 1.22; }
+p { text-wrap: pretty; }
+[dir="rtl"], .font-arabic { font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif; }
+.font-nastaliq { font-family: 'Noto Nastaliq Urdu', 'Amiri Quran', serif; }
