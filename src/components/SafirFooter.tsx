@@ -140,6 +140,11 @@ export const SafirFooter: React.FC<SafirFooterProps> = ({
                 </button>
               </li>
               <li>
+                <a href="/classroom.html" className="hover:text-[#D4AF37] transition-colors cursor-pointer font-bold text-[#D4AF37]">
+                  Interactive Classroom
+                </a>
+              </li>
+              <li>
                 <a
                   href="/guides/online-quran-classes-for-kids.html"
                   className="hover:text-[#D4AF37] transition-colors cursor-pointer"

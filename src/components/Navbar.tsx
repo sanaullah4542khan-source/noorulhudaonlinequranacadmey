@@ -113,6 +113,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#D4AF37] scale-x-0 group-hover:scale-x-100 transition-transform origin-center rounded-full" />
               </button>
             ))}
+              <a href="/classroom.html" className="px-3 py-1.5 text-xs xl:text-sm font-bold text-[#D4AF37] hover:bg-white/5 rounded-md transition-all relative group">
+                <span>Classroom</span>
+                <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#D4AF37] scale-x-0 group-hover:scale-x-100 transition-transform origin-center rounded-full" />
+              </a>
           </div>
 
           {/* Desktop CTA Button */}
@@ -167,6 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {link.label}
                 </button>
               ))}
+                <a href="/classroom.html" className="block w-full text-left rtl:text-right px-3 py-2 text-sm font-bold text-[#D4AF37] hover:bg-white/5 rounded-lg transition-colors">Classroom</a>
             </div>
 
             <div className="pt-2 border-t border-[#065F46] flex flex-col gap-2">

@@ -68,6 +68,19 @@ canvas#board{width:100%;height:340px;background:#fff;border:1.5px solid #d8e4dc;
 .safety{background:rgba(232,199,102,.14);border:1px solid rgba(232,199,102,.5);color:#f5e9c4;border-radius:14px;padding:14px 16px;font-size:13px;margin-bottom:16px}
 footer{text-align:center;color:#a9cbb8;font-size:12px;padding:0 18px 34px;line-height:1.7}
 .hidden{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{animation:rise .5s ease both}.wrap .card:nth-child(2){animation-delay:.05s}.wrap .card:nth-child(3){animation-delay:.1s}.wrap .card:nth-child(4){animation-delay:.15s}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:#f5e9c4;text-decoration:none;font-weight:800;font-size:13px;border:1.5px solid rgba(232,199,102,.55);padding:9px 16px;border-radius:999px;margin-bottom:14px;background:rgba(255,255,255,.06)}
+.backlink:hover{background:rgba(232,199,102,.18)}
+header h1{text-shadow:0 3px 24px rgba(0,0,0,.45)}header p{font-weight:600}
+.btn{min-height:52px}.chip{min-height:44px}.tab{min-height:50px}
+.iconbtn{border:1.5px solid #e3ddc8;background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font-size:14px;flex:none}
+.hist-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #e3ddc8;border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:13px}
+.hist-row b{font-size:14px}.hist-row span{color:var(--muted)}
+details.help{background:#f2f8f4;border:1.5px solid #cfe3d6;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.75}
+details.help summary{font-weight:800;cursor:pointer;color:var(--emerald2)}
+.empty{text-align:center;padding:22px 12px;color:var(--muted);background:#fbf7e8;border:1.5px dashed rgba(201,162,39,.55);border-radius:14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.card{animation:none}}
 .badge{display:inline-block;background:var(--emerald);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
 
 .student-row{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e3ddc8;border-radius:14px;padding:12px 14px;margin-bottom:10px}
@@ -83,7 +96,8 @@ textarea{width:100%;padding:12px 14px;border:1.5px solid #d8e4dc;border-radius:1
 </head>
 <body>
 <header>
-  <div class="eyebrow">Noor Ul Huda Online Quran Academy</div>
+  <a class="backlink" href="/">← Back to website</a>
+  <div class="eyebrow" id="academyName">Noor Ul Huda Online Quran Academy</div>
   <h1>Interactive <em>Classroom</em></h1>
   <p>Quran &amp; Noorani Qaida viewer · live word highlighting · whiteboard · one-tap joining</p>
   <div class="goldline"></div>
@@ -103,6 +117,11 @@ textarea{width:100%;padding:12px 14px;border:1.5px solid #d8e4dc;border-radius:1
     <input id="teacherPin" placeholder="••••" inputmode="numeric" maxlength="4" type="password">
     <div style="height:14px"></div>
     <button class="btn btn-gold" id="signinBtn">Sign in to my classroom</button>
+    <details class="help"><summary>How to use this classroom (teacher guide)</summary>
+    1. Sign in with your name and PIN.<br>2. Add your students — only you see them.<br>
+    3. Tap <b>Start class</b> next to a student, paste your free Zoom / Meet / WhatsApp link, and create the student link.<br>
+    4. Send the link on WhatsApp. Your student taps it and joins — no app needed.<br>
+    5. Teach with the Quran / Qaida viewer and whiteboard, mark attendance, and send the homework note to the parent.</details>
     <div class="locknote">🔒 Access model: <b>Owner</b> manages everything · <b>Teacher</b> sees only their assigned students · <b>Student</b> link opens only their own class. Full account enforcement connects to the academy register in Phase 2.</div>
   </section>
 
@@ -111,6 +130,11 @@ textarea{width:100%;padding:12px 14px;border:1.5px solid #d8e4dc;border-radius:1
     <h2 style="margin-top:10px">My Students</h2>
     <p class="sub">Only students assigned to you appear here. Each student has a unique class code and their own private link.</p>
     <div id="studentList"></div>
+    <label for="academySetting">Academy name shown on this page</label>
+    <div class="row"><input id="academySetting" placeholder="Noor Ul Huda Online Quran Academy" style="flex:2">
+    <button class="btn btn-ghost" id="saveAcademy" style="flex:1">Save</button></div>
+    <div style="height:10px"></div>
+    <button class="btn btn-ghost" id="signOut" style="width:100%">Sign out</button>
     <label for="newStudent">Add student (assigned to you)</label>
     <div class="row"><input id="newStudent" placeholder="Student name" style="flex:2">
     <button class="btn btn-green" id="addStudent" style="flex:1;width:auto">Add</button></div>
@@ -219,6 +243,13 @@ textarea{width:100%;padding:12px 14px;border:1.5px solid #d8e4dc;border-radius:1
     <textarea id="homeworkNote" placeholder="e.g. Please practise Surah Al-Ikhlas 5 times daily"></textarea>
     <div style="height:12px"></div>
     <a class="btn btn-wa" id="sendHomework" target="_blank" rel="noopener">Send homework note on WhatsApp</a>
+  </section>
+  <section class="card hidden" id="historyCard">
+    <span class="badge">Class history</span>
+    <h2 style="margin-top:10px">Past classes</h2>
+    <p class="sub">Saved on this device: date, student, attendance and progress note for every class you finish.</p>
+    <div id="historyList"></div>
+    <button class="btn btn-gold" id="saveHistory">Finish class &amp; save to history</button>
   </section>
 </div>
 
@@ -376,17 +407,21 @@ function students(){return store.get('nuh-students-'+(teacher?teacher.name:''),[
 function saveStudents(a){store.set('nuh-students-'+teacher.name,a);}
 function renderStudents(){
  const list=$('studentList');const a=students();
- list.innerHTML=a.length?'':'<p class="sub">No students yet — add your first student below.</p>';
+ list.innerHTML=a.length?'':'<div class="empty">🌙 No students yet.<br>Add your first student below to begin.</div>';
  a.forEach((st,i)=>{const d=document.createElement('div');d.className='student-row';
   d.innerHTML='<div class="avatar">'+st.name.trim()[0].toUpperCase()+'</div><div class="meta"><b>'+st.name+'</b><span>Class code '+st.code+' · assigned to '+teacher.name+'</span></div>';
   const b=document.createElement('button');b.className='btn btn-gold';b.style.width='auto';b.textContent='Start class';
   b.onclick=()=>{$('classTitle').value='Quran class — '+st.name;$('teacherSetup').scrollIntoView({behavior:'smooth'});
    $('classTitle').dataset.code=st.code;$('classTitle').dataset.student=st.name;};
-  d.appendChild(b);list.appendChild(d);});
+  const eb=document.createElement('button');eb.className='iconbtn';eb.textContent='✏️';eb.title='Edit student';
+  eb.onclick=()=>{const n=prompt('Student name',st.name);if(n&&n.trim()){const a2=students();a2[i].name=n.trim();saveStudents(a2);renderStudents();}};
+  const db=document.createElement('button');db.className='iconbtn';db.textContent='🗑️';db.title='Delete student';
+  db.onclick=()=>{if(confirm('Remove '+st.name+' from your students?')){const a2=students();a2.splice(i,1);saveStudents(a2);renderStudents();}};
+  d.appendChild(eb);d.appendChild(db);d.appendChild(b);list.appendChild(d);});
 }
 function showTeacher(){if(!teacher)return;
  $('signinCard').classList.add('hidden');$('myStudentsCard').classList.remove('hidden');
- $('recordCard').classList.remove('hidden');
+ $('recordCard').classList.remove('hidden');$('historyCard').classList.remove('hidden');renderHistory();
  $('teacherBadge').textContent='Teacher · '+teacher.name;renderStudents();}
 $('signinBtn').onclick=()=>{const n=$('teacherName').value.trim(),pin=$('teacherPin').value.trim();
  if(!n||pin.length<4){alert('Please enter your name and a 4-digit PIN.');return;}
@@ -424,6 +459,26 @@ function updateHomework(){const st=$('classTitle').dataset.student||'your child'
  $('sendHomework').href='https://wa.me/?text='+encodeURIComponent(msg);}
 ['progressNote','homeworkNote'].forEach(id=>$(id).addEventListener('input',updateHomework));
 updateHomework();
+/* Persistence: call link, title, academy name */
+['callLink','classTitle'].forEach(id=>{const v=store.get('nuh-'+id,'');if(v)$(id).value=v;
+ $(id).addEventListener('input',()=>store.set('nuh-'+id,$(id).value));});
+const savedAcademy=store.get('nuh-academy','');
+if(savedAcademy){$('academyName').textContent=savedAcademy;$('academySetting').value=savedAcademy;}
+$('saveAcademy').onclick=()=>{const v=$('academySetting').value.trim();if(!v)return;
+ store.set('nuh-academy',v);$('academyName').textContent=v;};
+$('signOut').onclick=()=>{teacher=null;store.set('nuh-teacher',null);location.reload();};
+/* Class history (local) */
+function history(){return store.get('nuh-history-'+(teacher?teacher.name:''),[]);}
+function renderHistory(){const el=$('historyList');if(!el)return;const h=history();
+ el.innerHTML=h.length?'':'<div class="empty">📚 No past classes yet.<br>Finish a class and save it here.</div>';
+ h.slice().reverse().forEach(r=>{const d=document.createElement('div');d.className='hist-row';
+  d.innerHTML='<div>🗓️</div><div><b>'+r.student+'</b> · '+(r.attendance||'—')+'<br><span>'+r.date+(r.note?' · '+r.note:'')+'</span></div>';
+  el.appendChild(d);});}
+$('saveHistory').onclick=()=>{if(!teacher)return;const h=history();
+ h.push({date:new Date().toLocaleString(),student:$('classTitle').dataset.student||$('classTitle').value.trim()||'Class',
+  attendance:attendance,note:$('progressNote').value.trim()});
+ store.set('nuh-history-'+teacher.name,h);renderHistory();
+ $('saveHistory').textContent='Saved ✓';setTimeout(()=>$('saveHistory').textContent='Finish class & save to history',2000);};
 render();
 </script>
 </body>
