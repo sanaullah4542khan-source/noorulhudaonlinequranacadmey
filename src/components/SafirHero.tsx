@@ -159,7 +159,7 @@ export const SafirHero: React.FC<SafirHeroProps> = ({
               {/* Primary Golden CTA Button */}
               <button
                 onClick={onOpenFreeTrial}
-                className="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#b89728] text-[#17211D] font-nav font-semibold text-xs sm:text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-gold-cta w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-xl text-[#17211D] font-nav font-semibold text-xs sm:text-base flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>{isArabic ? 'احجز تجربة مجانية 3 أيام' : isUrdu ? '3 روزہ مفت ٹرائل حاصل کریں' : 'Book 3-Day Free Trial'}</span>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
@@ -193,24 +193,24 @@ export const SafirHero: React.FC<SafirHeroProps> = ({
               </a>
             </div>
 
-            {/* Trust Metrics Bar */}
+            {/* Trust bar — real facts only */}
             <div className="pt-3 border-t border-white/10 grid grid-cols-3 gap-2 sm:gap-4 max-w-lg text-center sm:text-left rtl:sm:text-right">
               <div>
-                <div className="text-lg sm:text-2xl font-heading font-bold text-[#D4AF37]">5,000+</div>
-                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/80 font-body font-normal">
-                  {isArabic ? 'طالب وطالبة' : isUrdu ? 'کامیاب طلباء' : 'Graduated Students'}
+                <div className="text-lg sm:text-2xl font-display font-semibold text-gold-gradient">1-on-1</div>
+                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/85 font-body">
+                  {isArabic ? 'حصص فردية مباشرة' : isUrdu ? 'لائیو انفرادی کلاسز' : 'Live Private Classes'}
                 </div>
               </div>
               <div>
-                <div className="text-lg sm:text-2xl font-heading font-bold text-[#D4AF37]">4.9 / 5.0</div>
-                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/80 font-body font-normal">
-                  {isArabic ? 'نسبة رضا أولياء الأمور' : isUrdu ? 'والدین کا اعتماد' : 'Parent Satisfaction'}
+                <div className="text-lg sm:text-2xl font-display font-semibold text-gold-gradient">{isArabic ? 'مجانية' : isUrdu ? 'مفت' : 'Free'}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/85 font-body">
+                  {isArabic ? 'الحصة التجريبية الأولى' : isUrdu ? 'پہلی ٹرائل کلاس' : 'First Trial Class'}
                 </div>
               </div>
               <div>
-                <div className="text-lg sm:text-2xl font-heading font-bold text-[#D4AF37]">50+</div>
-                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/80 font-body font-normal">
-                  {isArabic ? 'معلماً ومعلمة مجازين' : isUrdu ? 'سند یافتہ قراء' : 'Certified Scholars'}
+                <div className="text-lg sm:text-2xl font-display font-semibold text-gold-gradient">{isArabic ? 'أسبوعياً' : isUrdu ? 'ہر ہفتے' : 'Weekly'}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#F8F7F1]/85 font-body">
+                  {isArabic ? 'تقرير تقدم عبر واتساب' : isUrdu ? 'واٹس ایپ ترقی رپورٹ' : 'WhatsApp Progress Report'}
                 </div>
               </div>
             </div>

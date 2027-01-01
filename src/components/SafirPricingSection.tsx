@@ -117,10 +117,11 @@ export const SafirPricingSection: React.FC<SafirPricingSectionProps> = ({ onSele
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-14">
-          <h2 className="text-xl sm:text-3xl lg:text-4xl font-heading font-semibold text-[#064232] tracking-tight mb-2">
+          <span className="premium-eyebrow mb-3">Simple Monthly Plans</span>
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-heading font-semibold text-[#064232] tracking-tight mb-3">
             {t.pricing.title}
           </h2>
-          <div className="w-16 h-1 bg-[#eab308] mx-auto rounded-full mb-3"></div>
+          <div className="gold-hairline w-40 mx-auto mb-4"></div>
           <p className="font-body font-normal text-xs sm:text-base text-gray-600">
             {t.pricing.subtitle}
           </p>

@@ -509,3 +509,43 @@ button, a[role="button"], .btn-gold-cta, .btn-primary-emerald {
   .premium-rise { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ========================================================
+   PREMIUM LAYER II (2027-01-01, owner latitude) — modal,
+   eyebrows, card lift, link & footer polish.
+   ======================================================== */
+@keyframes premiumModalIn { from { opacity: 0; transform: translateY(34px) scale(.985); } to { opacity: 1; transform: none; } }
+.premium-modal-in { animation: premiumModalIn .45s cubic-bezier(.22,1,.36,1) both; }
+@media (prefers-reduced-motion: reduce) { .premium-modal-in { animation: none; } }
+
+.premium-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  text-transform: uppercase; letter-spacing: .24em;
+  font-size: .68rem; font-weight: 700; color: #b89728;
+}
+.premium-eyebrow::before, .premium-eyebrow::after {
+  content: ""; height: 1px; width: 2rem;
+  background: linear-gradient(90deg, transparent, rgba(212,175,55,.9));
+}
+.premium-eyebrow::after { background: linear-gradient(90deg, rgba(212,175,55,.9), transparent); }
+
+/* Cards across the site: gentle lift + gold kiss on hover */
+section .rounded-2xl, section .rounded-3xl { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+@media (hover: hover) {
+  section a.rounded-2xl:hover, section .group.rounded-2xl:hover, section .group.rounded-3xl:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 55px -24px rgba(2,44,34,.35), 0 0 0 1px rgba(212,175,55,.35);
+  }
+}
+
+/* Body copy rhythm */
+section p { text-wrap: pretty; }
+
+/* Footer & inline links: gold underline sweep */
+footer a { position: relative; }
+@media (hover: hover) {
+  footer a:hover { color: #e9cf7a; }
+}
+
+/* Stronger contrast for text sitting on photos anywhere */
+section img + div h3, section img + div p { text-shadow: 0 2px 14px rgba(2,44,34,.65); }

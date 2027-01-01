@@ -15,18 +15,16 @@ const SafirAboutSection = lazy(() => import('./components/SafirAboutSection').th
 const SafirPricingSection = lazy(() => import('./components/SafirPricingSection').then(m => ({ default: m.SafirPricingSection })));
 const PaymentMethodsSection = lazy(() => import('./components/PaymentMethodsSection').then(m => ({ default: m.PaymentMethodsSection })));
 const SafirContactSection = lazy(() => import('./components/SafirContactSection').then(m => ({ default: m.SafirContactSection })));
-const TrialFormSection = lazy(() => import('./components/TrialFormSection').then(m => ({ default: m.TrialFormSection })));
 const SafirFooter = lazy(() => import('./components/SafirFooter').then(m => ({ default: m.SafirFooter })));
 const AdminLoginModal = lazy(() => import('./components/AdminLoginModal').then(m => ({ default: m.AdminLoginModal })));
-const FreeTrialModal = lazy(() => import('./components/FreeTrialModal').then(m => ({ default: m.FreeTrialModal })));
+const AdmissionFormModal = lazy(() => import('./components/AdmissionFormModal').then(m => ({ default: m.AdmissionFormModal })));
 
 export default function App() {
   const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
-  const [selectedCourseForTrial, setSelectedCourseForTrial] = useState<string | undefined>(undefined);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
 
   const handleOpenFreeTrial = (courseId?: string) => {
-    setSelectedCourseForTrial(courseId);
+    void courseId; // every trial button opens the same premium admission form
     setIsTrialModalOpen(true);
   };
 
@@ -103,13 +101,6 @@ export default function App() {
         </RevealOnScroll>
 
 
-        {/* Free-trial admission form (owner-ordered 2027-01-01) */}
-        <RevealOnScroll direction="up" delay={40}>
-          <Suspense fallback={null}>
-            <TrialFormSection />
-          </Suspense>
-        </RevealOnScroll>
-
         {/* 9. Contact & Admissions Section */}
         <div id="contact">
           <Suspense fallback={null}>
@@ -126,10 +117,9 @@ export default function App() {
       {/* Modals */}
       {isTrialModalOpen && (
         <Suspense fallback={null}>
-          <FreeTrialModal
+          <AdmissionFormModal
             isOpen={isTrialModalOpen}
             onClose={() => setIsTrialModalOpen(false)}
-            initialCourseId={selectedCourseForTrial}
           />
         </Suspense>
       )}

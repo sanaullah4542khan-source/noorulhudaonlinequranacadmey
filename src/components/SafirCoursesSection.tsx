@@ -152,7 +152,7 @@ export const SafirCoursesSection: React.FC<SafirCoursesSectionProps> = ({ onOpen
           </h2>
 
           {/* Yellow / Golden Accent */}
-          <div className="w-16 sm:w-20 h-1 bg-[#c69b32] dark:bg-[#facc15] mx-auto rounded-full mb-3"></div>
+          <div className="gold-hairline w-40 sm:w-48 mx-auto mb-4"></div>
 
           <p className="font-body font-normal text-xs sm:text-base text-[#4e655c] dark:text-emerald-200/90 leading-relaxed max-w-2xl mx-auto">
             {t.courses.subtitle}
