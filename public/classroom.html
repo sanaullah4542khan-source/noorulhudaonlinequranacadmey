@@ -6,24 +6,24 @@
 <title>Noor Ul Huda — Academy System</title>
 <meta name="description" content="Noor Ul Huda Online Quran Academy — academy system: teachers, students and live interactive classroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Scheherazade+New:wght@400;700&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <style>
 :root{--deep:#022C22;--emerald:#064E3B;--green:#065F46;--gold:#D4AF37;--gold2:#b89728;--ivory:#F8F7F1;--ink:#17211D;--muted:#53655D;--border:#DDE5DF;--red:#b3261e}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);min-height:100vh}
+body{font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;background:var(--ivory);color:var(--ink);min-height:100vh}
 .hidden{display:none!important}
 header{background:linear-gradient(160deg,var(--deep),var(--emerald) 60%,var(--green));color:#fff;padding:22px 16px 20px;text-align:center;position:relative;border-bottom:3px solid var(--gold)}
 header .crest{width:54px;height:54px;margin:0 auto 8px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(212,175,55,.12)}
 header .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:var(--gold);font-weight:800}
-header h1{font-family:Fraunces,serif;font-size:clamp(24px,5vw,36px);font-weight:700;margin-top:4px}
+header h1{font-family:'Playfair Display',Inter,sans-serif;font-size:clamp(24px,5vw,36px);font-weight:700;margin-top:4px}
 header h1 em{color:var(--gold)}
 header .back{position:absolute;left:12px;top:14px;color:#fff;text-decoration:none;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:999px}
 #syncPill{position:absolute;right:12px;top:14px;font-size:12px;font-weight:800;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
 #syncPill.live{background:#0a7a42;border-color:#0a7a42}
 .wrap{max-width:880px;margin:0 auto;padding:16px 14px 40px}
 .card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 10px 30px rgba(2,44,34,.07)}
-.card h2{font-family:Fraunces,serif;font-size:23px;color:var(--emerald)}
+.card h2{font-family:'Playfair Display',Inter,sans-serif;font-size:23px;color:var(--emerald)}
 .badge{display:inline-block;background:rgba(212,175,55,.18);color:#7a5f10;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
 .sub{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.55}
 label{display:block;font-weight:800;font-size:13px;margin:14px 0 6px;color:var(--emerald)}
@@ -43,13 +43,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 @media(min-width:640px){.rolegrid{grid-template-columns:repeat(3,1fr)}}
 .rolecard{border:2px solid var(--border);border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;background:#fff;transition:.15s}
 .rolecard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 12px 24px rgba(2,44,34,.1)}
-.rolecard .ic{font-size:36px}.rolecard b{display:block;font-family:Fraunces,serif;font-size:20px;color:var(--emerald);margin-top:6px}
+.rolecard .ic{font-size:36px}.rolecard b{display:block;font-family:'Playfair Display',Inter,sans-serif;font-size:20px;color:var(--emerald);margin-top:6px}
 .menu{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
 .menu button{flex:0 0 auto;border:1.5px solid var(--border);background:#fff;color:var(--emerald);font:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer}
 .menu button.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .stat{background:var(--ivory);border:1px solid var(--border);border-radius:14px;padding:16px 8px;text-align:center}
-.stat b{font-family:Fraunces,serif;font-size:30px;color:var(--emerald);display:block}
+.stat b{font-family:'Playfair Display',Inter,sans-serif;font-size:30px;color:var(--emerald);display:block}
 .stat span{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .item{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:14px;padding:13px 14px;margin-top:10px;background:#fff;flex-wrap:wrap}
 .item .grow{flex:1;min-width:140px}
@@ -66,7 +66,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .chip.active{background:var(--gold);border-color:var(--gold);color:#231a02}
 .qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .qtools select{flex:2;min-width:180px;width:auto}
-.surah-name{font-family:Fraunces,serif;font-size:24px;color:var(--emerald);text-align:center;margin-top:16px}
+.surah-name{font-family:'Playfair Display',Inter,sans-serif;font-size:24px;color:var(--emerald);text-align:center;margin-top:16px}
 .verse-no{text-align:center;color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.1em}
 .arabic{font-family:'Amiri Quran','Scheherazade New',serif;font-size:40px;line-height:2.15;text-align:center;direction:rtl;padding:14px 6px}
 .arabic .w{cursor:pointer;padding:2px 6px;border-radius:10px;transition:.15s}
@@ -81,14 +81,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-col
 .letter small{color:var(--muted);font-weight:700}
 .letter.hl{background:linear-gradient(135deg,var(--gold),#ecd27a);border-color:var(--gold)}
 .qaida-lesson{margin-top:18px}
-.qaida-lesson h3{font-family:Fraunces,serif;color:var(--emerald);font-size:18px}
+.qaida-lesson h3{font-family:'Playfair Display',Inter,sans-serif;color:var(--emerald);font-size:18px}
 #board{width:100%;height:380px;border:2px solid var(--border);border-radius:14px;background:#fff;touch-action:none;margin-top:10px}
 .swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--border);cursor:pointer}
 .sw.active{box-shadow:0 0 0 3px var(--gold)}
 .joinbtns{display:grid;gap:10px;margin-top:14px}
 .joinbtns .btn{padding:17px;font-size:16px;border-radius:14px}
-.timer{font-family:Fraunces,serif;font-size:40px;color:var(--emerald);text-align:center}
+.timer{font-family:'Playfair Display',Inter,sans-serif;font-size:40px;color:var(--emerald);text-align:center}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -101,6 +101,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 16px 34p
 .pickitem.sel{border-color:var(--gold);background:rgba(212,175,55,.1);box-shadow:0 6px 18px rgba(212,175,55,.25)}
 .big-arabic{font-family:'Amiri Quran','Scheherazade New',serif;font-size:clamp(30px,7vw,44px);line-height:2.1;text-align:center;direction:rtl;color:var(--ink);padding:10px 4px}
 .ref{text-align:center;color:var(--gold2);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.arabic-heading{font-family:'Aref Ruqaa','Amiri Quran',serif;font-weight:700}.urdu{font-family:'Noto Nastaliq Urdu','Amiri Quran',serif;line-height:2.1}
 </style>
 </head>
 <body>

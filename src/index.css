@@ -15,17 +15,18 @@
   --color-muted-text: #53655D;
   --color-subtle-border: #DDE5DF;
 
-  --font-heading: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-nav: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-button: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-poppins: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-inter: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-nav: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-button: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-poppins: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-arabic: 'Cairo', 'Amiri', 'Traditional Arabic', serif;
   --font-cairo: 'Cairo', sans-serif;
   --font-nastaliq: 'Noto Nastaliq Urdu', 'Amiri', 'Traditional Arabic', serif;
+  --font-arabic-heading: 'Aref Ruqaa', 'Amiri', serif;
 }
 
 @layer base {
@@ -43,14 +44,14 @@
     --color-border-subtle: #DDE5DF;
     
     /* Typography Tokens */
-    --font-heading: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-nav: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-button: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Fraunces', Georgia, serif, 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-poppins: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-inter: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-nav: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-button: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-poppins: 'Playfair Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-arabic: 'Amiri', 'Traditional Arabic', serif;
     --font-cinzel: 'Cinzel', Georgia, serif;
     --font-outfit: 'Outfit', sans-serif;
@@ -73,8 +74,9 @@
 
   body {
     font-family: var(--font-body);
+    font-size: 17px;
     font-weight: 400; /* Inter Regular */
-    line-height: 1.625;
+    line-height: 1.6;
     letter-spacing: -0.011em;
     color: var(--color-text-main);
     background-color: var(--color-ivory-bg);
@@ -89,15 +91,15 @@
     color: #f3f4f6;
   }
 
-  /* Major Headings: Poppins SemiBold */
+  /* Major Headings: Playfair Display Bold */
   h1, h2, h3, h4, h5, h6, .font-heading, .font-serif {
     font-family: var(--font-heading);
-    font-weight: 600; /* Poppins SemiBold */
+    font-weight: 600; /* Playfair Display Bold */
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  /* Navigation & Buttons: Poppins Medium */
+  /* Navigation & Buttons: Inter Medium */
   nav,
   nav a,
   nav button,
@@ -107,7 +109,7 @@
   .font-button,
   [role="button"] {
     font-family: var(--font-nav);
-    font-weight: 500; /* Poppins Medium */
+    font-weight: 500; /* Inter Medium */
     letter-spacing: 0.005em;
   }
 
@@ -118,7 +120,7 @@
 
   .font-heading {
     font-family: var(--font-heading);
-    font-weight: 600; /* Poppins SemiBold */
+    font-weight: 600; /* Playfair Display Bold */
   }
 
   .font-body {
@@ -128,12 +130,12 @@
 
   .font-nav {
     font-family: var(--font-nav);
-    font-weight: 500; /* Poppins Medium */
+    font-weight: 500; /* Inter Medium */
   }
 
   .font-button {
     font-family: var(--font-button);
-    font-weight: 500; /* Poppins Medium */
+    font-weight: 500; /* Inter Medium */
   }
 
   .font-poppins {
@@ -431,7 +433,7 @@ html[lang="ur"] .font-heading {
 
 /* ========================================================
    PREMIUM DESIGN LAYER (2027-01-01) — same language as the
-   admission form: Fraunces display + Manrope, emerald/gold,
+   admission form: Playfair Display Bold headings + Inter body, emerald/gold,
    strong contrast, attention-grabbing polish. Images untouched.
    ======================================================== */
 html { scroll-behavior: smooth; }
@@ -440,17 +442,17 @@ html { scroll-behavior: smooth; }
 
 html:not([lang="ar"]):not([lang="ur"]) h1,
 html:not([lang="ar"]):not([lang="ur"]) h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 600;
+  font-family: 'Playfair Display', 'Inter', sans-serif;
+  font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.12;
 }
 html:not([lang="ar"]):not([lang="ur"]) h3 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 600;
+  font-family: 'Playfair Display', 'Inter', sans-serif;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
-.font-display { font-family: 'Fraunces', Georgia, serif; }
+.font-display { font-family: 'Playfair Display', 'Inter', sans-serif; }
 
 .text-gold-gradient {
   background: linear-gradient(100deg, #b89728 0%, #e9cf7a 45%, #D4AF37 70%, #f3e2a0 100%);
@@ -552,12 +554,12 @@ section img + div h3, section img + div p { text-shadow: 0 2px 14px rgba(2,44,34
 
 
 /* ── Premium typography pass (2027-01-01) ─────────────────────────────
-   High-quality type only: Fraunces optical display, Manrope body,
+   High-quality type only: Playfair Display Bold headings, Inter body (16-18px, line-height 1.6),
    Amiri Quran for Arabic. Refined scale, spacing and rendering. */
 body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "kern" 1, "liga" 1; }
 h1, h2, h3, .font-heading, .font-serif {
-  font-family: 'Fraunces', Georgia, serif;
-  font-optical-sizing: auto;
+  font-family: 'Playfair Display', 'Inter', sans-serif;
+  font-weight: 700; /* Playfair Display Bold */
   letter-spacing: -0.018em;
   text-wrap: balance;
 }
@@ -567,3 +569,6 @@ h3 { line-height: 1.22; }
 p { text-wrap: pretty; }
 [dir="rtl"], .font-arabic { font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif; }
 .font-nastaliq { font-family: 'Noto Nastaliq Urdu', 'Amiri Quran', serif; }
+
+.font-arabic-heading { font-family: 'Aref Ruqaa', 'Amiri', serif; font-weight: 700; }
+[lang="ur"] { font-family: 'Noto Nastaliq Urdu', 'Amiri Quran', serif; }
